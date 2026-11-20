@@ -1,0 +1,16 @@
+.exploreGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 317px;
+  gap: 4px;
+  margin: 89px 123px 0;
+}
+// .exploreGrid {
+//   display: grid;
+//   grid-template-columns: repeat(3, minmax(0, 1fr));
+//   grid-auto-rows: 152px;
+//   gap: 2px;
+
+//   width: min(100%, 456px);
+//   margin: 0 auto;
+// }

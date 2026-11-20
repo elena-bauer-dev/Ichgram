@@ -1,0 +1,40 @@
+@use '../../styles/variables' as *;
+
+.home {
+  width: 100%;
+  min-width: 0;
+}
+
+.postsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+
+  padding: 58px clamp(24px, 5vw, 78px) 0;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.allUpdates {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 37px;
+}
+
+.checkIcon {
+  width: 82px;
+  height: 82px;
+}
+
+.updatesTitle {
+  margin-top: 14px;
+  font-size: $font-size-20;
+}
+
+.updatesDescription {
+  margin-top: 6px;
+  font-size: $font-size-14;
+  color: $color-text-secondary;
+}

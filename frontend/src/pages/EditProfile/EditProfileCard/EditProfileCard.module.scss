@@ -1,0 +1,37 @@
+@use '../../../styles/variables' as *;
+
+.profileCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: $color-input;
+}
+
+.profileCardInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.profileCardUsername {
+  font-size: 13px;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.profileCardBio {
+  font-size: 12px;
+  line-height: 1.4;
+  color: $color-text-secondary;
+}
+.uploadButton {
+  background-color: $color-primary;
+  height: 32px;
+  width: 115px;
+  color: #fff;
+  border-radius: 8px;
+}

@@ -1,0 +1,75 @@
+@use '../../../styles/variables' as *;
+
+.editProfileForm {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 16px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 6px;
+}
+
+.formLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.usernameInput,
+.websiteInput,
+.aboutTextarea {
+  width: 100%;
+  border: 1px solid $color-border;
+  border-radius: 8px;
+  background-color: #fff;
+  color: $color-text;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+
+  &:focus {
+    border-color: $color-primary;
+  }
+}
+
+.usernameInput,
+.websiteInput {
+  height: 36px;
+  padding: 0 10px;
+}
+
+.aboutTextarea {
+  min-height: 70px;
+  padding: 8px 10px 20px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.characterCount {
+  position: absolute;
+  right: 10px;
+  bottom: 7px;
+  font-size: 10px;
+  color: $color-text-secondary;
+}
+
+.saveButton {
+  width: 180px;
+  height: 36px;
+  margin-top: 16px;
+  border-radius: 6px;
+  background-color: $color-primary;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}

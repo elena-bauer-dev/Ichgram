@@ -1,0 +1,31 @@
+.btn {
+  --btn-bg: #0095f6;
+  --btn-color: #fff;
+  --btn-border: transparent;
+
+  // --btn-bg-hover: #282828;
+  // --btn-color-hover: #fff;
+  // --btn-border-hover: transparent;
+  width: 100%;
+  height: 32px;
+  align-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px auto;
+  border-radius: 8px;
+  // border: 1px solid var(--btn-border);
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  background-color: var(--btn-bg);
+  color: var(--btn-color);
+
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}

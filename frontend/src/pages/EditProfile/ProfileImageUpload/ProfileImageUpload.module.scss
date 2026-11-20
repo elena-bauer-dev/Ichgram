@@ -1,0 +1,15 @@
+@use '../../../styles/variables' as *;
+
+.imageUpload {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.profileImage {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}

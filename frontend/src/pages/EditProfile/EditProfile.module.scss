@@ -1,0 +1,64 @@
+@use '../../styles/variables' as *;
+
+.editProfile {
+  width: 100%;
+  min-width: 0;
+  padding: 48px 24px;
+}
+
+.editProfileContent {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 610px;
+  margin: 0 auto;
+  gap: 20px;
+}
+.profileCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 77px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: $color-input;
+}
+
+.profileCardInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.profileCardUsername {
+  font-size: 14px;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.profileCardBio {
+  font-size: 14px;
+  line-height: 1.4;
+  color: $color-text-secondary;
+}
+
+.uploadButton {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 7px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: $color-primary;
+  color: #fff;
+  font-family: $font-main;
+  font-size: $font-size-12;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}

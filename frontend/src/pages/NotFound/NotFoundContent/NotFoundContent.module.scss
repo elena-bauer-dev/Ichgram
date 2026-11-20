@@ -1,0 +1,22 @@
+@use '../../../styles/variables' as *;
+
+.notFoundText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 47px;
+}
+
+.errorTitle {
+  font-size: 36px;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.errorDescription {
+  margin-top: 10px;
+  font-size: $font-size-16;
+  font-weight: 600;
+  line-height: 1.4;
+  color: $color-text-secondary;
+}

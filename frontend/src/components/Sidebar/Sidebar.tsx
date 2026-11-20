@@ -1,0 +1,72 @@
+import styles from './Sidebar.module.scss';
+import ICHGRAM from '../../assets/icons/decorative/ICHGRAM.png';
+import Home from '../../assets/icons/navigation/home.svg';
+import Search from '../../assets/icons/navigation/search.svg';
+import Explore from '../../assets/icons/navigation/explore.svg';
+import Messages from '../../assets/icons/navigation/messages.svg';
+import Notifications from '../../assets/icons/navigation/notifications.svg';
+import Create from '../../assets/icons/navigation/create.svg';
+import ICH from '../../assets/icons/navigation/ich-logo.svg';
+
+const navigationItems = [
+  { label: 'Home', icon: Home, path: '/', active: true },
+  { label: 'Search', icon: Search, path: '/search' },
+  { label: 'Explore', icon: Explore, path: '/explore' },
+  { label: 'Messages', icon: Messages, path: '/messages' },
+  { label: 'Notifications', icon: Notifications, path: '/notifications' },
+  { label: 'Create', icon: Create, path: '/create' },
+];
+
+export default function Sidebar() {
+  return (
+    <aside className={styles.sidebar}>
+      <div className={styles.logo}>
+        <img
+          src={ICHGRAM}
+          alt="ICHGRAM"
+        />
+      </div>
+
+      <nav className={styles.navigation}>
+        <ul className={styles.navList}>
+          {navigationItems.map((item) => (
+            <li
+              className={styles.navItem}
+              key={item.label}
+            >
+              <a
+                className={`${styles.navLink} ${
+                  item.active ? styles.active : ''
+                }`}
+                href={item.path}
+              >
+                <span className={styles.navIcon}>
+                  <img
+                    src={item.icon}
+                    alt=""
+                  />
+                </span>
+
+                <span className={styles.navLabel}>{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className={styles.profileSection}>
+        <a
+          href="/profile"
+          className={styles.profileLink}
+        >
+          <img
+            className={styles.profileAvatar}
+            src={ICH}
+            alt="Profile"
+          />
+          <span className={styles.profileLabel}>Profile</span>
+        </a>
+      </div>
+    </aside>
+  );
+}
