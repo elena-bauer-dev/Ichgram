@@ -34,3 +34,13 @@
   font-size: 20px;
   font-weight: 400;
 }
+
+.moreButton {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: $color-text-secondary;
+  font-size: inherit;
+  cursor: pointer;
+}

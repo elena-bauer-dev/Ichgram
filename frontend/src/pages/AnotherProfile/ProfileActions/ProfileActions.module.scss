@@ -1,0 +1,40 @@
+@use '../../../styles/variables' as *;
+
+.profileActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.followButton {
+  padding: 7px 45.5px;
+  border-radius: 8px;
+  border: none;
+  background-color: $color-primary;
+  font-size: $font-size-14;
+  font-weight: 600;
+  line-height: 129%;
+  text-align: center;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: darken($color-primary, 10%);
+  }
+}
+
+.messageButton {
+  padding: 8px 66.4px;
+  font-weight: 600;
+  font-size: $font-size-14;
+  line-height: 129%;
+  text-align: center;
+  color: #000;
+  background: $color-input;
+  border-radius: 8px;
+
+  &:hover {
+    background-color: darken($color-input, 10%);
+  }
+}

@@ -1,0 +1,37 @@
+@use '../../../styles/variables' as *;
+
+.profileHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 110px;
+  width: 100%;
+  max-width: 935px;
+  margin: 0 auto;
+}
+
+.avatarSection {
+  flex-shrink: 0;
+}
+
+.profileDetails {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.profileTop {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.username {
+  font-size: $font-size-20;
+  font-weight: 400;
+  color: $color-text;
+}
+
+.profileDetails > :global(*) + * {
+  margin-top: 32px;
+}

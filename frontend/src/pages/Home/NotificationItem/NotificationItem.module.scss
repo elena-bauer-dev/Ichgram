@@ -1,0 +1,59 @@
+@use '../../../styles/variables' as *;
+
+.notificationItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+}
+
+.avatar,
+.actionIcon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.actionIcon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.notificationItem:hover .actionIcon {
+  transform: scale(1.08);
+}
+
+.notificationContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.message {
+  margin: 0;
+  font-size: $font-size-14;
+  line-height: 16px;
+}
+
+.time {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #8e8e8e;
+}
+
+.thumbnail {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: cover;
+}

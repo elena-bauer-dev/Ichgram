@@ -9,21 +9,53 @@ import Messages from './pages/Messages/Messages';
 import Profile from './pages/Profile/Profile';
 import EditProfile from './pages/EditProfile/EditProfile';
 import NotFound from './pages/NotFound/NotFound';
+import AnotherProfile from './pages/AnotherProfile/AnotherProfile';
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/reset" element={<ResetPassword />} />
+      <Route
+        path="/login"
+        element={<Login />}
+      />
+      <Route
+        path="/register"
+        element={<Register />}
+      />
+      <Route
+        path="/reset"
+        element={<ResetPassword />}
+      />
 
       <Route element={<MainLayout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/explore" element={<Explore />} />
-        <Route path="/messages" element={<Messages />} />
-        <Route path="/profile/:username" element={<Profile />} />
-        <Route path="/accounts/edit" element={<EditProfile />} />
-        <Route path="*" element={<NotFound />} />
+        <Route
+          path="/"
+          element={<Home />}
+        />
+        <Route
+          path="/explore"
+          element={<Explore />}
+        />
+        <Route
+          path="/messages"
+          element={<Messages />}
+        />
+        <Route
+          path="/profile"
+          element={<Profile />}
+        />
+        <Route
+          path="/profile/nikita"
+          element={<AnotherProfile />}
+        />
+        <Route
+          path="/accounts/edit"
+          element={<EditProfile />}
+        />
+        <Route
+          path="*"
+          element={<NotFound />}
+        />
       </Route>
     </Routes>
   );

@@ -1,0 +1,52 @@
+@use '../../../styles/variables' as *;
+
+.searchPanel {
+  position: fixed;
+  top: 0;
+  left: 245px;
+  z-index: 1100;
+
+  width: 397px;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: #fff;
+  border-right: 1px solid $color-border;
+  border-radius: 0 16px 16px 0;
+
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.08);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+
+  min-height: 85px;
+  padding: 0 18px;
+
+  h2 {
+    margin: 0;
+    font-size: $font-size-24;
+    font-weight: 600;
+    color: $color-text;
+  }
+}
+
+.searchContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 0 18px;
+}
+
+.closeButton {
+  display: none;
+  border: none;
+  background: transparent;
+  color: $color-text;
+  font-size: 22px;
+  cursor: pointer;
+}

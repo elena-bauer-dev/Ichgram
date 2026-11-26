@@ -17,7 +17,17 @@ const navigationItems = [
   { label: 'Create', icon: Create, path: '/create' },
 ];
 
-export default function Sidebar() {
+type SidebarProps = {
+  onSearchClick?: () => void;
+  onNotificationClick?: () => void;
+  onCreateClick?: () => void;
+};
+
+export default function Sidebar({
+  onSearchClick,
+  onNotificationClick,
+  onCreateClick,
+}: SidebarProps) {
   return (
     <aside className={styles.sidebar}>
       <div className={styles.logo}>
@@ -39,6 +49,21 @@ export default function Sidebar() {
                   item.active ? styles.active : ''
                 }`}
                 href={item.path}
+                onClick={(event) => {
+                  if (item.label === 'Notifications') {
+                    event.preventDefault();
+                    onNotificationClick?.();
+                  }
+
+                  if (item.label === 'Create') {
+                    event.preventDefault();
+                    onCreateClick?.();
+                  }
+                  if (item.label === 'Search') {
+                    event.preventDefault();
+                    onSearchClick?.();
+                  }
+                }}
               >
                 <span className={styles.navIcon}>
                   <img

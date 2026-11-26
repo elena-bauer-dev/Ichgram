@@ -31,11 +31,11 @@ export default function ProfileHeader() {
 
         <ProfileInfo
           bio={[
-            '• Гарантия помощи с трудоустройством в ведущие IT-компании',
-            '• Выпускники зарабатывают от 45k евро',
-            'БЕСПЛАТНАЯ ... more',
+            '• Guaranteed career support and job placement at leading IT companies',
+            '• Graduates earn from €45K per year',
+            '• Free consultation',
           ]}
-          website="https://bit.ly/3rpIlbh"
+          website="https://itcareerhub.de/ru/o-nas"
         />
       </div>
     </section>

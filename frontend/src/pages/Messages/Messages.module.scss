@@ -1,0 +1,9 @@
+@use '../../styles/variables' as *;
+
+.messages {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  border: 1px solid $color-border;
+}

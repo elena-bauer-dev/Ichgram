@@ -1,0 +1,54 @@
+@use '../../../../styles/variables' as *;
+
+.recentSearches {
+  margin-top: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: $color-text;
+  }
+
+  button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #0095f6;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.searchItem {
+  width: 100%;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  color: $color-text;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.emptyMessage {
+  margin-top: 20px;
+  color: #8e8e8e;
+  font-size: 13px;
+}

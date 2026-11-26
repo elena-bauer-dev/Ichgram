@@ -1,0 +1,170 @@
+@use '../../../styles/variables' as *;
+
+.chatWindow {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  // width: 0;
+}
+
+.chatHeader {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 12px;
+  border-bottom: 1px solid $color-border;
+  flex-shrink: 0;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.userInfo img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.userInfo span {
+  font-size: $font-size-14;
+  font-weight: 600;
+}
+
+.chatContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.chatProfile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40px;
+  flex-shrink: 0;
+}
+
+.chatProfile img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.chatProfile h3 {
+  margin-top: 17px;
+  font-size: $font-size-20;
+  font-weight: 600;
+}
+
+.chatProfile p {
+  margin-top: 2px;
+  font-size: $font-size-12;
+  color: $color-text-secondary;
+}
+
+.viewProfileButton {
+  margin-top: 17px;
+  width: 100px;
+  padding: 7px 20px;
+  border: none;
+  border-radius: 6px;
+  background-color: $color-input;
+  font-size: $font-size-14;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 24px;
+  padding: 0 14px 14px;
+  overflow-y: auto;
+}
+
+.sentMessage {
+  align-self: flex-end;
+}
+
+.receivedMessage,
+.sentMessage {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.receivedMessage {
+  align-self: flex-start;
+}
+
+.sentMessage {
+  align-self: flex-end;
+}
+
+.receivedMessage img,
+.sentMessage img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  // object-fit: cover;
+  flex-shrink: 0;
+}
+
+.messageBubble {
+  max-width: 397px;
+  padding: 12px;
+  font-weight: 400;
+  border-radius: 15px;
+  font-size: $font-size-12;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.receivedMessage .messageBubble {
+  background-color: $color-input;
+  color: $color-text;
+  border-bottom-left-radius: 5px;
+}
+
+.sentMessage .messageBubble {
+  background-color: #6720ff;
+  color: #fff;
+  border-bottom-right-radius: 5px;
+}
+
+.chatInput {
+  padding: 12px 20px 20px;
+  flex-shrink: 0;
+}
+
+.chatInput input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid $color-border;
+  border-radius: 20px;
+  outline: none;
+  font-family: $font-main;
+  font-size: $font-size-14;
+  background-color: #fff;
+}
+
+.chatInput input::placeholder {
+  color: $color-text-secondary;
+}
+
+.chatInput input:focus {
+  border-color: #b5b5b5;
+}

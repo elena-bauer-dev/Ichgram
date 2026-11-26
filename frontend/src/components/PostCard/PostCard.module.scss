@@ -79,8 +79,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   padding: 0;
   cursor: pointer;
 
@@ -90,7 +90,9 @@
     object-fit: contain;
   }
 }
-
+.actionButton:nth-child(2) img {
+  transform: scale(0.9);
+}
 .postStatus {
   margin-top: 10px;
   font-size: $font-size-12;
@@ -136,5 +138,6 @@
 }
 .postDivider {
   margin-top: 37px;
+  margin-bottom: 25px;
   border-bottom: 1px solid $color-border;
 }

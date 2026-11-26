@@ -1,4 +1,5 @@
 import styles from './ProfileInfo.module.scss';
+import { useState } from 'react';
 
 type ProfileInfoProps = {
   bio: string[];
@@ -6,12 +7,25 @@ type ProfileInfoProps = {
 };
 
 export default function ProfileInfo({ bio, website }: ProfileInfoProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const visibleBio = isExpanded ? bio : bio.slice(0, 2);
   return (
     <div className={styles.profileInfo}>
       <div className={styles.bio}>
-        {bio.map((line, index) => (
+        {visibleBio.map((line, index) => (
           <p key={index}>{line}</p>
         ))}
+
+        {bio.length > 2 && (
+          <button
+            type="button"
+            className={styles.moreButton}
+            onClick={() => setIsExpanded((prev) => !prev)}
+          >
+            {isExpanded ? 'less' : '... more'}
+          </button>
+        )}
       </div>
 
       <a
@@ -20,22 +34,7 @@ export default function ProfileInfo({ bio, website }: ProfileInfoProps) {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <svg
-          className={styles.linkIcon}
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72" />
-          <path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 12 21.07l1.72-1.72" />
-        </svg>
-        bit.ly/3rpIlbh
+        itcareerhub.de/about-us
       </a>
     </div>
   );

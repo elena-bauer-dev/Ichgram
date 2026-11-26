@@ -1,9 +1,14 @@
 import styles from './Home.module.scss';
+
+import { useState } from 'react';
+
 import PostCard from '../../components/PostCard/PostCard';
+import CheckIcon from '../../components/AllUpdates/CheckIcon';
+import NotificationPanel from './NotificationPanel/NotificationPanel';
+import SearchPanel from './SearchPanel/SearchPanel';
 
 import PostImage from '../../assets/images/posts/autumn-trees.jpg';
 import Avatar from '../../assets/images/avatars/sasha.jpg';
-import CheckIcon from '../../components/AllUpdates/CheckIcon';
 
 const posts = [
   {
@@ -49,6 +54,23 @@ const posts = [
 ];
 
 export default function Home() {
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+
+  const closeNotifications = () => {
+    setIsNotificationsOpen(false);
+  };
+
+  const handleSearchClick = () => {
+    setIsSearchOpen((prev) => !prev);
+    setIsNotificationsOpen(false);
+  };
+
+  const handleNotificationClick = () => {
+    setIsNotificationsOpen((prev) => !prev);
+    setIsSearchOpen(false);
+  };
+
   return (
     <main className={styles.home}>
       <div className={styles.postsGrid}>
@@ -65,6 +87,7 @@ export default function Home() {
           />
         ))}
       </div>
+
       <div className={styles.allUpdates}>
         <CheckIcon className={styles.checkIcon} />
 
@@ -74,6 +97,10 @@ export default function Home() {
           You have viewed all new publications
         </p>
       </div>
+
+      {isNotificationsOpen && (
+        <NotificationPanel onClose={closeNotifications} />
+      )}
     </main>
   );
 }

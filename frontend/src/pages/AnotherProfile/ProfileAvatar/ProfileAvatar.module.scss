@@ -1,0 +1,57 @@
+.avatarBorder {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  padding: 3px;
+  border-radius: 50%;
+
+  background: conic-gradient(
+    from 0deg,
+    #ffcc00,
+    #ff7a00,
+    #ff0069,
+    #d300c5,
+    #7638fa,
+    #ffcc00
+  );
+
+  animation: gradientRotate 8s linear infinite;
+  transition: box-shadow 0.3s ease;
+}
+
+.avatarBorder:hover {
+  box-shadow: 0 0 12px rgba(211, 0, 197, 0.35);
+}
+
+.avatarWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+.avatarImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@keyframes gradientRotate {
+  from {
+    filter: hue-rotate(0deg);
+  }
+
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatarBorder {
+    animation: none;
+  }
+}
