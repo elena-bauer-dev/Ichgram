@@ -41,3 +41,30 @@
   object-fit: cover;
   flex-shrink: 0;
 }
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.username {
+  display: block;
+  font-family: $font-main;
+  font-size: $font-size-14;
+  font-weight: 400;
+  color: $color-text;
+  line-height: 1.2;
+}
+
+.preview {
+  display: block;
+  font-family: $font-main;
+  font-size: $font-size-12;
+  font-weight: 400;
+  color: $color-text-secondary;
+  line-height: 1.3;
+}

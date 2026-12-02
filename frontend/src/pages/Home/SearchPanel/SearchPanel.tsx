@@ -3,7 +3,10 @@ import styles from './SearchPanel.module.scss';
 
 import SearchInput from './SearchInput/SearchInput';
 import RecentSearches from './RecentSearches/RecentSearches';
-import SearchResults from './SearchResults/SearchResults';
+import SearchResults, {
+  type SearchResult,
+} from './SearchResults/SearchResults';
+import { profiles } from '../../AnotherProfile/profileData';
 
 type SearchPanelProps = {
   onClose: () => void;
@@ -13,16 +16,30 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
   const [searchValue, setSearchValue] = useState('');
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
 
-  const handleSelectSearch = (value: string) => {
-    setSearchValue(value);
+  const users: SearchResult[] = Object.values(profiles).map(
+    (profile, index) => ({
+      id: index + 1,
+      username: profile.username,
+      fullName: profile.username,
+      avatar: profile.avatar,
+    }),
+  );
+
+  const filteredUsers = users.filter((user) =>
+    user.username.toLowerCase().includes(searchValue.trim().toLowerCase()),
+  );
+
+  const handleSelectSearch = (username: string) => {
+    setSearchValue(username);
+
+    setRecentSearches((prev) => [
+      username,
+      ...prev.filter((item) => item !== username),
+    ]);
   };
 
   const handleClearSearches = () => {
     setRecentSearches([]);
-  };
-
-  const handleSearch = (value: string) => {
-    setSearchValue(value);
   };
 
   return (
@@ -43,12 +60,12 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
       <div className={styles.searchContent}>
         <SearchInput
           value={searchValue}
-          onChange={handleSearch}
+          onChange={setSearchValue}
         />
 
         {searchValue.trim() ? (
           <SearchResults
-            results={[]}
+            results={filteredUsers}
             onSelect={handleSelectSearch}
           />
         ) : (

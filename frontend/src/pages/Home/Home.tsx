@@ -1,11 +1,10 @@
 import styles from './Home.module.scss';
 
-import { useState } from 'react';
+// import { useState } from 'react';
 
 import PostCard from '../../components/PostCard/PostCard';
 import CheckIcon from '../../components/AllUpdates/CheckIcon';
-import NotificationPanel from './NotificationPanel/NotificationPanel';
-import SearchPanel from './SearchPanel/SearchPanel';
+// import NotificationPanel from './NotificationPanel/NotificationPanel';
 
 import PostImage from '../../assets/images/posts/autumn-trees.jpg';
 import Avatar from '../../assets/images/avatars/sasha.jpg';
@@ -54,22 +53,22 @@ const posts = [
 ];
 
 export default function Home() {
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  // const [isSearchOpen, setIsSearchOpen] = useState(false);
+  // const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
 
-  const closeNotifications = () => {
-    setIsNotificationsOpen(false);
-  };
+  // const closeNotifications = () => {
+  //   setIsNotificationsOpen(false);
+  // };
 
-  const handleSearchClick = () => {
-    setIsSearchOpen((prev) => !prev);
-    setIsNotificationsOpen(false);
-  };
+  // const handleSearchClick = () => {
+  //   setIsSearchOpen((prev) => !prev);
+  //   setIsNotificationsOpen(false);
+  // };
 
-  const handleNotificationClick = () => {
-    setIsNotificationsOpen((prev) => !prev);
-    setIsSearchOpen(false);
-  };
+  // const handleNotificationClick = () => {
+  //   setIsNotificationsOpen((prev) => !prev);
+  //   setIsSearchOpen(false);
+  // };
 
   return (
     <main className={styles.home}>
@@ -98,9 +97,9 @@ export default function Home() {
         </p>
       </div>
 
-      {isNotificationsOpen && (
+      {/* {isNotificationsOpen && (
         <NotificationPanel onClose={closeNotifications} />
-      )}
+      )} */}
     </main>
   );
 }

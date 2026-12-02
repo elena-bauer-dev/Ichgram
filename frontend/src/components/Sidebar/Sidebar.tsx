@@ -7,6 +7,7 @@ import Messages from '../../assets/icons/navigation/messages.svg';
 import Notifications from '../../assets/icons/navigation/notifications.svg';
 import Create from '../../assets/icons/navigation/create.svg';
 import ICH from '../../assets/icons/navigation/ich-logo.svg';
+import Logout from '../../assets/icons/navigation/logout.svg';
 
 const navigationItems = [
   { label: 'Home', icon: Home, path: '/', active: true },
@@ -21,12 +22,14 @@ type SidebarProps = {
   onSearchClick?: () => void;
   onNotificationClick?: () => void;
   onCreateClick?: () => void;
+  onLogoutClick?: () => void;
 };
 
 export default function Sidebar({
   onSearchClick,
   onNotificationClick,
   onCreateClick,
+  onLogoutClick,
 }: SidebarProps) {
   return (
     <aside className={styles.sidebar}>
@@ -91,6 +94,22 @@ export default function Sidebar({
           />
           <span className={styles.profileLabel}>Profile</span>
         </a>
+      </div>
+      <div className={styles.logoutSection}>
+        <button
+          type="button"
+          className={styles.logoutLink}
+          onClick={onLogoutClick}
+        >
+          <span className={styles.navIcon}>
+            <img
+              src={Logout}
+              alt=""
+            />
+          </span>
+
+          <span className={styles.navLabel}>Log Out</span>
+        </button>
       </div>
     </aside>
   );

@@ -1,10 +1,47 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+
 import styles from './Login.module.scss';
 import Phone from '../../assets/images/photos/phone.png';
 import ICHGRAM from '../../assets/icons/decorative/ICHGRAM.png';
 import Button from '../../Button/Button';
-import { Link } from 'react-router-dom';
 
 export default function Login() {
+  const navigate = useNavigate();
+
+  const [identifier, setIdentifier] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+
+  const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError('');
+
+    try {
+      const response = await fetch('http://localhost:5000/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          identifier,
+          password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Login failed');
+      }
+
+      localStorage.setItem('token', data.token);
+
+      navigate('/');
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Something went wrong');
+    }
+  };
   return (
     <div className={styles.wrapper}>
       <div className={styles.phoneSection}>
@@ -22,20 +59,31 @@ export default function Login() {
             alt="ICHGRAM"
           />
 
-          <form className={styles.loginForm}>
+          <form
+            className={styles.loginForm}
+            onSubmit={handleLogin}
+          >
             <div className={styles.inputGroup}>
               <input
                 className={styles.input}
                 type="text"
                 placeholder="Username or email"
+                value={identifier}
+                onChange={(event) => setIdentifier(event.target.value)}
+                required
               />
 
               <input
                 className={styles.input}
                 type="password"
                 placeholder="Password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
               />
             </div>
+
+            {error && <p className={styles.error}>{error}</p>}
 
             <Button
               className={styles.loginButton}
@@ -47,18 +95,18 @@ export default function Login() {
             <div className={styles.divider}>OR</div>
 
             <div className={styles.forgotPassword}>
-              <Link to="/forgot-password">Forgot password?</Link>
+              <Link to="/reset">Forgot password?</Link>
             </div>
           </form>
         </div>
 
         <div className={styles.signupCard}>
-          <span>Don't have an account?</span>
+          <span className={styles.signupText}>Don't have an account?</span>
           <Link
             className={styles.signUp}
             to="/register"
           >
-            Sign up
+            Log in
           </Link>
         </div>
       </div>

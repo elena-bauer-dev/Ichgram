@@ -70,7 +70,7 @@ export default function Register() {
       </div>
 
       <div className={styles.loginPrompt}>
-        Have an account?
+        <span>Have an account?</span>{' '}
         <Link
           className={styles.loginLink}
           to="/login"

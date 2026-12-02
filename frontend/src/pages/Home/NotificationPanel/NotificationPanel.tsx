@@ -10,7 +10,17 @@ type NotificationPanelProps = {
   onClose: () => void;
 };
 
-const notifications = [
+type Notification = {
+  id: number;
+  type: 'like' | 'comment' | 'follow';
+  avatar: string;
+  username: string;
+  time: string;
+  thumbnail?: string;
+  icon?: string;
+};
+
+const notifications: Notification[] = [
   {
     id: 1,
     type: 'like',

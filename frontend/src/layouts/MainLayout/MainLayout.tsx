@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 import styles from './MainLayout.module.scss';
 import Sidebar from '../../components/Sidebar/Sidebar';
 import Footer from '../../components/Footer/Footer';
@@ -8,6 +8,8 @@ import CreatePostModal from '../../components/CreatePostModal/CreatePostModal';
 import { useState } from 'react';
 
 export default function MainLayout() {
+  const navigate = useNavigate();
+
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
@@ -34,6 +36,10 @@ export default function MainLayout() {
     setIsCreatePostOpen(true);
   };
 
+  const handleLogout = () => {
+    navigate('/login');
+  };
+
   return (
     <div className={styles.wrapper}>
       <aside className={styles.sidebar}>
@@ -41,6 +47,7 @@ export default function MainLayout() {
           onSearchClick={handleSearchClick}
           onNotificationClick={handleNotificationClick}
           onCreateClick={handleCreateClick}
+          onLogoutClick={handleLogout}
         />
       </aside>
 

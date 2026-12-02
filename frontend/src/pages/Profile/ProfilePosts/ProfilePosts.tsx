@@ -1,10 +1,11 @@
 import styles from './ProfilePosts.module.scss';
+import type { Post } from '../types';
 
-type Post = {
-  id: number;
-  image: string;
-  caption: string;
-};
+// type Post = {
+//   id: number;
+//   image: string;
+//   caption: string;
+// };
 
 type ProfilePostsProps = {
   posts: Post[];

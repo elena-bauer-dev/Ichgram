@@ -1,5 +1,5 @@
 import styles from './Profile.module.scss';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import ProfileHeader from './ProfileHeader/ProfileHeader';
 import ProfilePosts from './ProfilePosts/ProfilePosts';
@@ -13,6 +13,11 @@ import post3 from '../../assets/images/posts/post-3.jpg';
 import post4 from '../../assets/images/posts/post4_4.png';
 import post5 from '../../assets/images/posts/post5_5.png';
 import post6 from '../../assets/images/posts/post6_6.png';
+import post7 from '../../assets/images/posts/post_7.png';
+import post8 from '../../assets/images/posts/post_8.png';
+import post9 from '../../assets/images/posts/post_9.png';
+import post10 from '../../assets/images/posts/post_10.png';
+import post11 from '../../assets/images/posts/post_11.png';
 import coachAvatar from '../../assets/images/Avatars/coach.jpg';
 import societyAvatar from '../../assets/images/Avatars/fsssociety.jpg';
 
@@ -88,16 +93,79 @@ const posts: Post[] = [
     likes: 27,
     comments: [],
   },
+  {
+    id: 7,
+    image: post7,
+    caption:
+      'How to learn IT effectively? Set clear goals, practice every day and turn your knowledge into real projects! 💡',
+    date: '7 days',
+    likes: 21,
+    comments: [],
+  },
+  {
+    id: 8,
+    image: post8,
+    caption:
+      'Build a project portfolio that works! Showcase your skills, share real projects and demonstrate what you can do. 💻',
+    date: '8 days',
+    likes: 28,
+    comments: [],
+  },
+  {
+    id: 9,
+    image: post9,
+    caption:
+      'From creative ideas to real products in IT. Explore your creativity, learn new technologies and bring your ideas to life! 🚀',
+    date: '9 days',
+    likes: 35,
+    comments: [],
+  },
+  {
+    id: 10,
+    image: post10,
+    caption:
+      'Balance study, practice and life. Manage your time, stay motivated and keep moving towards your career goals! ✨',
+    date: '10 days',
+    likes: 19,
+    comments: [],
+  },
+  {
+    id: 11,
+    image: post11,
+    caption:
+      'Why study at IT Career Hub? Get hands-on experience, learn from experienced mentors and develop skills for your future in tech! 🎓',
+    date: '11 days',
+    likes: 31,
+    comments: [],
+  },
 ];
 
 export default function Profile() {
+  const [visibleCount, setVisibleCount] = useState(6);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.innerHeight + window.scrollY;
+      const pageHeight = document.documentElement.scrollHeight;
+
+      if (scrollPosition >= pageHeight - 200) {
+        setVisibleCount((prev) => Math.min(prev + 6, posts.length));
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
   return (
     <div className={styles.profile}>
       <ProfileHeader />
 
       <ProfilePosts
-        posts={posts}
+        posts={posts.slice(0, visibleCount)}
         onPostClick={(post) => setSelectedPost(post)}
       />
       {selectedPost && (
