@@ -1,130 +1,95 @@
+import { useEffect, useState } from 'react';
+
 import styles from './Messages.module.scss';
-import ChatList from './ChatList/ChatList.tsx';
-import ChatWindow from './ChatWindow/ChatWindow.tsx';
-import nikitaAvatar from '../../assets/images/avatars/nikita.jpg';
-import sashaAvatar from '../../assets/images/avatars/sasha.jpg';
+import ChatList from './ChatList/ChatList';
+import ChatWindow from './ChatWindow/ChatWindow';
+
 import ITCareerHubAvatar from '../../assets/images/avatars/avatar.svg';
-import { useState, useEffect } from 'react';
 
-type Message = {
-  id: number;
-  text: string;
-  isOwn: boolean;
-  avatar?: string;
-  createdAt: number;
-};
+import { useAppDispatch, useAppSelector } from '../../app/hooks';
 
-type Chat = {
-  id: number;
-  username: string;
-  avatar: string;
-  messages: Message[];
-};
-
-const twoWeeksAgo = Date.now() - 14 * 24 * 60 * 60 * 1000;
-
-const initialChats: Chat[] = [
-  {
-    id: 1,
-    username: 'nikita',
-    avatar: nikitaAvatar,
-    messages: [
-      {
-        id: 1,
-        text: 'Hi! I’m interested in your Web Developer training program. Could you tell me more about the course structure and the technologies we will learn?',
-        isOwn: false,
-        createdAt: twoWeeksAgo,
-      },
-      {
-        id: 2,
-        text: 'Yes, absolutely! You’ll work on practical projects, collaborate with other students and learn how to use Git and GitHub in a professional workflow.',
-        isOwn: true,
-        createdAt: twoWeeksAgo,
-      },
-    ],
-  },
-  {
-    id: 2,
-    username: 'shasha',
-    avatar: sashaAvatar,
-    messages: [],
-  },
-];
+import {
+  fetchConversations,
+  fetchMessages,
+  sendMessage,
+  deleteMessage,
+  markMessagesAsRead,
+} from '../../features/messages/messagesSlice';
 
 export default function Messages() {
-  const [chats, setChats] = useState<Chat[]>(() => {
-    const savedChats = localStorage.getItem('ichgram-chats');
+  const dispatch = useAppDispatch();
 
-    if (savedChats) {
-      return JSON.parse(savedChats) as Chat[];
-    }
+  const currentUser = useAppSelector((state) => state.auth.user);
 
-    return initialChats;
-  });
+  const conversations = useAppSelector((state) => state.messages.conversations);
 
-  useEffect(() => {
-    localStorage.setItem('ichgram-chats', JSON.stringify(chats));
-  }, [chats]);
+  const messagesByConversation = useAppSelector(
+    (state) => state.messages.messagesByConversation,
+  );
 
-  const [activeChatId, setActiveChatId] = useState(initialChats[0].id);
+  const [activeChatId, setActiveChatId] = useState<string | null>(null);
   const [isMobileChatOpen, setIsMobileChatOpen] = useState(false);
 
-  const activeChat = chats.find((chat) => chat.id === activeChatId);
+  // Automatically select the first conversation
+  const activeChat =
+    conversations.find((conversation) => conversation._id === activeChatId) ??
+    conversations[0];
+
+  const selectedConversationId = activeChat?._id ?? null;
+
+  // Load conversations
+  useEffect(() => {
+    if (currentUser?._id) {
+      dispatch(fetchConversations());
+    }
+  }, [dispatch, currentUser?._id]);
+
+  // Load messages for the selected conversation
+  useEffect(() => {
+    if (selectedConversationId) {
+      dispatch(fetchMessages({ conversationId: selectedConversationId }));
+      dispatch(markMessagesAsRead(selectedConversationId));
+    }
+  }, [dispatch, selectedConversationId]);
+
+  const participant = activeChat?.participants.find(
+    (user) => user._id !== currentUser?._id,
+  );
+
+  const messages = selectedConversationId
+    ? (messagesByConversation[selectedConversationId] ?? [])
+    : [];
 
   const handleSendMessage = (text: string) => {
-    const createdAt = Date.now();
+    if (!selectedConversationId) return;
 
-    setChats((prevChats) =>
-      prevChats.map((chat) =>
-        chat.id === activeChatId
-          ? {
-              ...chat,
-              messages: [
-                ...chat.messages,
-                {
-                  id: createdAt,
-                  text,
-                  isOwn: true,
-                  createdAt,
-                },
-              ],
-            }
-          : chat,
-      ),
+    dispatch(
+      sendMessage({
+        conversationId: selectedConversationId,
+        text,
+      }),
     );
   };
 
-  const handleEditMessage = (messageId: number, newText: string) => {
-    setChats((prevChats) =>
-      prevChats.map((chat) =>
-        chat.id === activeChatId
-          ? {
-              ...chat,
-              messages: chat.messages.map((message) =>
-                message.id === messageId
-                  ? { ...message, text: newText }
-                  : message,
-              ),
-            }
-          : chat,
-      ),
+  const handleDeleteMessage = (messageId: string) => {
+    if (!selectedConversationId) return;
+
+    dispatch(
+      deleteMessage({
+        conversationId: selectedConversationId,
+        messageId,
+      }),
     );
   };
 
-  const handleDeleteMessage = (messageId: number) => {
-    setChats((prevChats) =>
-      prevChats.map((chat) =>
-        chat.id === activeChatId
-          ? {
-              ...chat,
-              messages: chat.messages.filter(
-                (message) => message.id !== messageId,
-              ),
-            }
-          : chat,
-      ),
-    );
+  const handleChatSelect = (chatId: string) => {
+    setActiveChatId(chatId);
+    setIsMobileChatOpen(true);
   };
+
+  if (!currentUser) {
+    return null;
+  }
 
   return (
     <div
@@ -133,24 +98,22 @@ export default function Messages() {
       }`}
     >
       <ChatList
-        chats={chats}
-        activeChatId={activeChatId}
-        onChatSelect={(chatId) => {
-          setActiveChatId(chatId);
-          setIsMobileChatOpen(true);
-        }}
+        chats={conversations}
+        currentUserId={currentUser._id}
+        activeChatId={selectedConversationId}
+        onChatSelect={handleChatSelect}
         className={isMobileChatOpen ? styles.hideOnMobile : ''}
       />
 
-      {activeChat && (
+      {activeChat && participant && (
         <ChatWindow
-          username={activeChat.username}
-          avatar={activeChat.avatar}
-          ownAvatar={ITCareerHubAvatar}
-          messages={activeChat.messages}
+          username={participant.username}
+          avatar={participant.avatar || ''}
+          currentUserId={currentUser._id}
+          ownAvatar={currentUser.avatar || ITCareerHubAvatar}
+          messages={messages}
           onSendMessage={handleSendMessage}
           onDeleteMessage={handleDeleteMessage}
-          onEditMessage={handleEditMessage}
           onBack={() => setIsMobileChatOpen(false)}
           className={isMobileChatOpen ? styles.showOnMobile : ''}
         />

@@ -3,6 +3,8 @@ import authReducer from '../features/auth/authSlice';
 import followsReducer from '../features/follows/followSlice';
 import postsReducer from '../features/posts/postsSlice';
 import messagesReducer from '../features/messages/messagesSlice';
+import notificationsReducer from '../features/notifications/notificationsSlice';
+import usersReducer from '../features/users/usersSlice';
 
 export const store = configureStore({
   reducer: {
@@ -10,6 +12,8 @@ export const store = configureStore({
     follows: followsReducer,
     posts: postsReducer,
     messages: messagesReducer,
+    notifications: notificationsReducer,
+    users: usersReducer,
   },
 });
 

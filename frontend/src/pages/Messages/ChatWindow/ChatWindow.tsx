@@ -4,22 +4,16 @@ import EmojiPicker from 'emoji-picker-react';
 import clsx from 'clsx';
 
 import styles from './ChatWindow.module.scss';
-
-type Message = {
-  _id: string;
-  text: string;
-  isOwn: boolean;
-  avatar?: string;
-};
+import type { Message } from '../../../types/message';
 
 type ChatWindowProps = {
   username: string;
   avatar: string;
+  currentUserId: string;
   ownAvatar: string;
   messages: Message[];
   onSendMessage: (text: string) => void;
   onDeleteMessage: (messageId: string) => void;
-  onEditMessage: (messageId: string, newText: string) => void;
   onBack: () => void;
   className?: string;
 };
@@ -27,33 +21,17 @@ type ChatWindowProps = {
 export default function ChatWindow({
   username,
   avatar,
+  currentUserId,
   ownAvatar,
   messages,
   onSendMessage,
   onDeleteMessage,
-  onEditMessage,
   onBack,
   className,
 }: ChatWindowProps) {
   const [messageText, setMessageText] = useState('');
   const [isEmojiPickerOpen, setIsEmojiPickerOpen] = useState(false);
-  const [editingMessageId, setEditingMessageId] = useState<string | null>(null);
-  const [editingText, setEditingText] = useState('');
 
-  const handleStartEdit = (message: Message) => {
-    setEditingMessageId(message._id);
-    setEditingText(message.text);
-  };
-  const handleSaveEdit = () => {
-    const trimmedText = editingText.trim();
-
-    if (!trimmedText || editingMessageId === null) return;
-
-    onEditMessage(editingMessageId, trimmedText);
-
-    setEditingMessageId(null);
-    setEditingText('');
-  };
   const handleSendMessage = () => {
     const trimmedMessage = messageText.trim();
 
@@ -75,6 +53,7 @@ export default function ChatWindow({
         >
           ←
         </button>
+
         <div className={styles.userInfo}>
           <img
             src={avatar}
@@ -95,7 +74,7 @@ export default function ChatWindow({
           <p>{username} · ICHgram</p>
 
           <Link
-            to="/profile/nikita"
+            to={`/profile/${username}`}
             className={styles.viewProfileButton}
           >
             View profile
@@ -103,82 +82,46 @@ export default function ChatWindow({
         </div>
 
         <div className={styles.messages}>
-          {messages.map((message) => (
-            <div
-              key={message._id}
-              className={
-                message.isOwn ? styles.sentMessage : styles.receivedMessage
-              }
-            >
-              {!message.isOwn && (
-                <img
-                  src={avatar}
-                  alt={username}
-                />
-              )}
+          {messages.map((message) => {
+            const isOwn = message.sender._id === currentUserId;
 
-              <div className={styles.messageContent}>
-                {editingMessageId === message._id ? (
-                  <div className={styles.editMessage}>
-                    <input
-                      value={editingText}
-                      onChange={(event) => setEditingText(event.target.value)}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter') {
-                          event.preventDefault();
-                          handleSaveEdit();
-                        }
-                      }}
-                    />
-
-                    <button
-                      type="button"
-                      onClick={handleSaveEdit}
-                    >
-                      Save
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingMessageId(null);
-                        setEditingText('');
-                      }}
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                ) : (
-                  <div className={styles.messageBubble}>{message.text}</div>
+            return (
+              <div
+                key={message._id}
+                className={isOwn ? styles.sentMessage : styles.receivedMessage}
+              >
+                {!isOwn && (
+                  <img
+                    src={avatar}
+                    alt={username}
+                  />
                 )}
 
-                {message.isOwn && editingMessageId !== message._id && (
-                  <div className={styles.messageActions}>
-                    <button
-                      type="button"
-                      onClick={() => handleStartEdit(message)}
-                    >
-                      Edit
-                    </button>
+                <div className={styles.messageContent}>
+                  <div className={styles.messageBubble}>{message.text}</div>
 
-                    <button
-                      type="button"
-                      onClick={() => onDeleteMessage(message._id)}
-                    >
-                      Delete
-                    </button>
-                  </div>
+                  {isOwn && (
+                    <div className={styles.messageActions}>
+                      <button
+                        type="button"
+                        onClick={() => onDeleteMessage(message._id)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {isOwn && (
+                  <img
+                    className={styles.messageAvatar}
+                    src={ownAvatar}
+                    alt="ICHgram avatar"
+                  />
                 )}
               </div>
-              {message.isOwn && (
-                <img
-                  className={styles.messageAvatar}
-                  src={ownAvatar}
-                  alt="ICHgram avatar"
-                />
-              )}
-            </div>
-          ))}
+            );
+          })}
         </div>
       </main>
 
