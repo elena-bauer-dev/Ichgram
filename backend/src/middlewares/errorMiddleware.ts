@@ -26,8 +26,9 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     res.status(400).json({ message });
     return;
   }
-  if (err.name === 'CastError') {
+    if (err.name === 'CastError') {
     res.status(400).json({ message: `Invalid ${err.path}` });
+    return;
   }
   console.log(err);
   res.status(500).json({ message: 'Server error' });

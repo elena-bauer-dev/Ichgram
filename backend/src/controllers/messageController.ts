@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import Message from '../models/messageModel.js';
 import Conversation from '../models/conversationModel.js';
 import User from '../models/userModel.js';
+import { sendToUser } from '../socket.js';
 
 // POST /api/messages/conversations/:userId
 // Создание или получение переписки с пользователем
@@ -49,14 +50,14 @@ export const getOrCreateConversation = async (
         $all: [currentUserId, targetUserId],
         $size: 2,
       },
-    }).populate('participants', 'username fullName');
+    }).populate('participants', 'username fullName avatar');
 
     if (!conversation) {
       conversation = await Conversation.create({
         participants: [currentUserId, targetUserId],
       });
 
-      await conversation.populate('participants', 'username fullName');
+      await conversation.populate('participants', 'username fullName avatar');
     }
 
     res.status(200).json({ conversation });
@@ -81,12 +82,12 @@ export const getConversations = async (
     const conversations = await Conversation.find({
       participants: req.userId,
     })
-      .populate('participants', 'username fullName')
+      .populate('participants', 'username fullName avatar')
       .populate({
         path: 'lastMessage',
         populate: {
           path: 'sender',
-          select: 'username fullName',
+          select: 'username fullName avatar',
         },
       })
       .sort({ updatedAt: -1 });
@@ -164,6 +165,7 @@ export const getMessages = async (
 
 // POST /api/messages/:conversationId
 // Отправка сообщения
+
 export const sendMessage = async (
   req: Request,
   res: Response,
@@ -218,6 +220,16 @@ export const sendMessage = async (
 
     await message.populate('sender', 'username fullName');
 
+    // Find the other participant
+    const receiverId = conversation.participants.find(
+      (participantId) => participantId.toString() !== req.userId,
+    );
+
+    // Notify the recipient in real time
+    if (receiverId) {
+      sendToUser(receiverId.toString(), 'newMessage', message);
+    }
+
     res.status(201).json({
       message: 'Message sent successfully',
       data: message,
@@ -268,6 +280,20 @@ export const markMessagesAsRead = async (
       },
       { isRead: true },
     );
+
+    if (result.modifiedCount > 0) {
+      const senderIds = await Message.distinct('sender', {
+        conversation: conversationId,
+        sender: { $ne: req.userId },
+      });
+
+      senderIds.forEach((senderId) => {
+        sendToUser(senderId.toString(), 'messagesRead', {
+          conversationId,
+          readBy: req.userId,
+        });
+      });
+    }
 
     res.status(200).json({
       message: 'Messages marked as read',

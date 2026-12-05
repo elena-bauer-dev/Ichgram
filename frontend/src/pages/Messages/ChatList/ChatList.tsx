@@ -1,25 +1,23 @@
 import clsx from 'clsx';
 import styles from './ChatList.module.scss';
 
-type Message = {
-  id: number;
+export type ChatMessagePreview = {
+  _id: string;
   text: string;
-  isOwn: boolean;
-  avatar?: string;
-  createdAt: number;
+  createdAt: string;
 };
 
-type Chat = {
-  id: number;
+export type Chat = {
+  id: string;
   username: string;
   avatar: string;
-  messages: Message[];
+  lastMessage: ChatMessagePreview | null;
 };
 
 type ChatListProps = {
   chats: Chat[];
-  activeChatId: number;
-  onChatSelect: (chatId: number) => void;
+  activeChatId: string | null;
+  onChatSelect: (chatId: string) => void;
   className?: string;
 };
 
@@ -29,8 +27,10 @@ export default function ChatList({
   onChatSelect,
   className,
 }: ChatListProps) {
-  const formatMessageTime = (timestamp: number) => {
-    const diff = Math.max(0, Date.now() - timestamp);
+  const formatMessageTime = (date: string) => {
+    const timestamp = new Date(date).getTime();
+    const currentTime = new Date().getTime();
+    const diff = Math.max(0, currentTime - timestamp);
 
     const minutes = Math.floor(diff / 60000);
     const hours = Math.floor(diff / 3600000);
@@ -45,19 +45,19 @@ export default function ChatList({
 
     return new Date(timestamp).toLocaleDateString();
   };
+
   return (
     <aside className={clsx(styles.chatList, className)}>
       <h2 className={styles.title}>itcareerhub</h2>
+
       <ul className={styles.list}>
         {chats.map((chat) => {
-          const lastMessage = chat.messages[chat.messages.length - 1];
-
-          const preview = lastMessage
-            ? `${chat.username} received a message.`
+          const preview = chat.lastMessage
+            ? chat.lastMessage.text
             : 'No messages yet';
 
-          const messageTime = lastMessage
-            ? formatMessageTime(lastMessage.createdAt)
+          const messageTime = chat.lastMessage
+            ? formatMessageTime(chat.lastMessage.createdAt)
             : '';
 
           return (
@@ -75,6 +75,7 @@ export default function ChatList({
                   src={chat.avatar}
                   alt={`${chat.username} avatar`}
                 />
+
                 <span className={styles.info}>
                   <span className={styles.username}>{chat.username}</span>
                   <span className={styles.preview}>

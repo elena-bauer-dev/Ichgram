@@ -17,10 +17,14 @@ type PostCardProps = {
   isLiked: boolean;
   caption: string;
   comments: Comment[];
+  commentsCount?: number;
   isCommentsOpen: boolean;
   onLike: () => void;
   onComment: () => void;
   onAddComment: (text: string) => void;
+  isFollowing: boolean;
+  showFollow?: boolean;
+  onFollow: () => void;
 };
 
 export default function PostCard({
@@ -30,11 +34,15 @@ export default function PostCard({
   image,
   likes,
   isLiked,
+  isFollowing,
   caption,
   comments,
+  commentsCount,
+  showFollow = true,
   isCommentsOpen,
   onLike,
   onComment,
+  onFollow,
   onAddComment,
 }: PostCardProps) {
   return (
@@ -52,13 +60,15 @@ export default function PostCard({
 
             <span className={styles.postTime}>· {postTime} ·</span>
           </div>
-
-          <button
-            className={styles.followButton}
-            type="button"
-          >
-            follow
-          </button>
+          {showFollow && (
+            <button
+              className={styles.followButton}
+              type="button"
+              onClick={onFollow}
+            >
+              {isFollowing ? 'Following' : 'Follow'}
+            </button>
+          )}
         </div>
       </header>
 
@@ -73,7 +83,7 @@ export default function PostCard({
       <PostActions
         isLiked={isLiked}
         likes={likes}
-        commentsCount={comments.length}
+        commentsCount={commentsCount ?? comments.length}
         onLike={onLike}
         onComment={onComment}
       />
@@ -98,8 +108,9 @@ export default function PostCard({
       >
         {isCommentsOpen
           ? 'Hide comments'
-          : `View all comments (${comments.length})`}
+          : `View all comments (${commentsCount ?? comments.length})`}
       </button>
+
       <div className={styles.postDivider}></div>
     </article>
   );

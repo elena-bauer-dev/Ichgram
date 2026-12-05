@@ -1,8 +1,10 @@
+import { Link, useNavigate } from 'react-router-dom';
+import { useAppDispatch, useAppSelector } from '../../app/hooks';
+import { registerUser } from '../../features/auth/authSlice';
 import { useState } from 'react';
 import styles from './Register.module.scss';
 import ICHGRAM from '../../assets/icons/decorative/ICHGRAM.png';
 import Button from '../../components/UIcomponents/Button/Button';
-import { Link } from 'react-router-dom';
 
 type FormErrors = {
   email?: string;
@@ -12,9 +14,13 @@ type FormErrors = {
 };
 
 export default function Register() {
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+
+  const { loading, error } = useAppSelector((state) => state.auth);
   const [errors, setErrors] = useState<FormErrors>({});
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
@@ -59,7 +65,20 @@ export default function Register() {
       return;
     }
 
-    console.log('Form validation successful');
+    try {
+      await dispatch(
+        registerUser({
+          email,
+          fullName,
+          username,
+          password,
+        }),
+      ).unwrap();
+
+      navigate('/');
+    } catch {
+      // Ошибка регистрации хранится в Redux
+    }
   };
 
   return (
@@ -145,11 +164,13 @@ export default function Register() {
             <a href="#"> Cookies Policy</a>.
           </p>
 
+          {error && <p className={styles.errorMessage}>{error}</p>}
           <Button
             className={styles.registerButton}
             type="submit"
+            disabled={loading}
           >
-            Sign up
+            {loading ? 'Signing up...' : 'Sign up'}
           </Button>
         </form>
       </div>

@@ -12,7 +12,7 @@ export const saveImage = async (
   maxSize = 1080,
 ): Promise<string> => {
   await fs.mkdir(UPLOAD_DIR, { recursive: true });
-  const fileName = `${crypto.randomUUID}.webp`;
+  const fileName = `${crypto.randomUUID()}.webp`;
 
   await sharp(buffer)
     .rotate()

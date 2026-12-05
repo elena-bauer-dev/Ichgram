@@ -8,7 +8,6 @@ const connectDB = async (): Promise<void> => {
       throw new Error('MONGO_URI is not defined in .env');
     }
 
-    mongoose.set('sanitizeFilter', true)
     await mongoose.connect(mongoURI);
 
     console.log('MongoDB connected successfully');

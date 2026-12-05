@@ -1,6 +1,9 @@
 import type { Request, Response } from 'express';
 import mongoose from 'mongoose';
 
+import Notification from '../models/notificationModel.js';
+import { notify } from '../utils/notify.js'
+
 import Like from '../models/likeModel.js';
 import Post from '../models/postModel.js';
 
@@ -52,6 +55,12 @@ export const likePost = async (req: Request, res: Response): Promise<void> => {
       user: req.userId,
       post: postId,
     });
+    await notify({
+      recipient: post.author.toString(),
+      sender: req.userId,
+      type: 'like',
+      post: postId,
+    })
 
     res.status(201).json({
       message: 'Post liked successfully',
@@ -114,6 +123,12 @@ export const unlikePost = async (
       return;
     }
 
+    await Notification.deleteOne({
+      sender: req.userId,
+      post: postId,
+      type: 'like',
+    })
+
     res.status(200).json({
       message: 'Post unliked successfully',
     });
@@ -156,7 +171,7 @@ export const getPostLikes = async (
 
     const [likes, totalLikes] = await Promise.all([
       Like.find({ post: postId })
-        .populate('user', 'username fullName')
+        .populate('user', 'username fullName avatar')
         .sort({ createdAt: -1 }),
 
       Like.countDocuments({ post: postId }),

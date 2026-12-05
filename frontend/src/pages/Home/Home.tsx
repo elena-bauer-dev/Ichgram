@@ -1,139 +1,106 @@
 import styles from './Home.module.scss';
-import { useRef, useState } from 'react';
-import type { Post, Comment } from '../../types/post';
+import { useEffect, useState } from 'react';
 
 import PostCard from '../../components/layersComponents/PostCard/PostCard';
 import CheckIcon from '../../components/AllUpdates/CheckIcon';
-// import NotificationPanel from './NotificationPanel/NotificationPanel';
 
-import PostImage from '../../assets/images/posts/autumn-trees.jpg';
-import Avatar from '../../assets/images/avatars/sasha.jpg';
+import { useAppDispatch, useAppSelector } from '../../app/hooks';
 
-const initialPosts: Post[] = [
-  {
-    id: 1,
-    username: 'sasha',
-    avatar: Avatar,
-    postTime: '2 week',
-    image: PostImage,
-    likes: 101824,
-    isLiked: false,
-    caption: "it's golden, Ponyboy!",
-    comments: [
-      {
-        id: 1,
-        username: 'sasha',
-        avatar: Avatar,
-        text: 'heyyyyy!',
-        time: '2 days',
-        likes: 0,
-        isLiked: false,
-      },
-    ],
-  },
-  {
-    id: 2,
-    username: 'sasha',
-    avatar: Avatar,
-    postTime: '2 week',
-    image: PostImage,
-    likes: 101824,
-    isLiked: false,
-    caption: "it's golden, Ponyboy!",
-    comments: [],
-  },
-  {
-    id: 3,
-    username: 'sasha',
-    avatar: Avatar,
-    postTime: '2 week',
-    image: PostImage,
-    likes: 101824,
-    isLiked: false,
-    caption: "it's golden, Ponyboy!",
-    comments: [],
-  },
-  {
-    id: 4,
-    username: 'sasha',
-    avatar: Avatar,
-    postTime: '2 week',
-    image: PostImage,
-    likes: 101824,
-    isLiked: false,
-    caption: "it's golden, Ponyboy!",
-    comments: [],
-  },
-];
+import {
+  fetchFeed,
+  selectPosts,
+  selectPostsLoading,
+} from '../../features/posts/postsSlice';
+
+import {
+  fetchFollowing,
+  toggleFollow,
+  selectFollowingIds,
+} from '../../features/follows/followSlice';
+
+import { selectAuth } from '../../features/auth/authSlice';
 
 export default function Home() {
-  const [posts, setPosts] = useState<Post[]>(initialPosts);
-  const [activeCommentsPostId, setActiveCommentsPostId] = useState<
-    number | null
-  >(null);
-  const nextCommentId = useRef(2);
+  const dispatch = useAppDispatch();
 
-  const handleLike = (postId: number) => {
-    setPosts((prevPosts) =>
-      prevPosts.map((post) =>
-        post.id === postId
-          ? {
-              ...post,
-              isLiked: !post.isLiked,
-              likes: post.isLiked ? post.likes - 1 : post.likes + 1,
-            }
-          : post,
-      ),
-    );
+  const posts = useAppSelector(selectPosts);
+  const loading = useAppSelector(selectPostsLoading);
+  const followingIds = useAppSelector(selectFollowingIds);
+  const { user, token } = useAppSelector(selectAuth);
+
+  const [activeCommentsPostId, setActiveCommentsPostId] = useState<
+    string | null
+  >(null);
+
+  useEffect(() => {
+    if (token && user?._id) {
+      dispatch(fetchFeed());
+      dispatch(fetchFollowing());
+    }
+  }, [dispatch, token, user?._id]);
+
+  const handleFollow = async (userId: string) => {
+    try {
+      await dispatch(toggleFollow(userId)).unwrap();
+    } catch (error) {
+      console.error('Follow request failed:', error);
+    }
   };
 
-  const handleAddComment = (postId: number, text: string) => {
-    const newComment: Comment = {
-      id: nextCommentId.current++,
-      username: 'ichgram',
-      avatar: Avatar,
-      text,
-      time: 'just now',
-      likes: 0,
-      isLiked: false,
-    };
+  const formatPostTime = (date: string) => {
+    const diff = Date.now() - new Date(date).getTime();
 
-    setPosts((prevPosts) =>
-      prevPosts.map((post) =>
-        post.id === postId
-          ? {
-              ...post,
-              comments: [...post.comments, newComment],
-            }
-          : post,
-      ),
-    );
+    const minutes = Math.floor(diff / 60000);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+
+    if (days > 0) return `${days}d`;
+    if (hours > 0) return `${hours}h`;
+    if (minutes > 0) return `${minutes}m`;
+
+    return 'just now';
   };
 
   return (
     <main className={styles.home}>
       <div className={styles.postsGrid}>
-        {posts.map((post) => (
-          <PostCard
-            key={post.id}
-            username={post.username}
-            avatar={post.avatar}
-            postTime={post.postTime}
-            image={post.image}
-            likes={post.likes}
-            isLiked={post.isLiked}
-            caption={post.caption}
-            comments={post.comments}
-            isCommentsOpen={activeCommentsPostId === post.id}
-            onLike={() => handleLike(post.id)}
-            onComment={() =>
-              setActiveCommentsPostId((prev) =>
-                prev === post.id ? null : post.id,
-              )
-            }
-            onAddComment={(text) => handleAddComment(post.id, text)}
-          />
-        ))}
+        {loading && posts.length === 0 && <p>Loading posts...</p>}
+
+        {!loading && posts.length === 0 && <p>No posts available yet.</p>}
+
+        {posts.map((post) => {
+          const image = post.media.find((item) => item.type === 'image');
+
+          if (!image) return null;
+
+          const isOwnPost = post.author._id === user?._id;
+
+          return (
+            <PostCard
+              key={post._id}
+              username={post.author.username}
+              avatar={post.author.avatar}
+              postTime={formatPostTime(post.createdAt)}
+              image={image.url}
+              likes={post.likesCount}
+              isLiked={post.isLiked}
+              caption={post.caption ?? ''}
+              comments={[]}
+              commentsCount={post.commentsCount}
+              isCommentsOpen={activeCommentsPostId === post._id}
+              isFollowing={followingIds.includes(post.author._id)}
+              showFollow={!isOwnPost}
+              onFollow={() => handleFollow(post.author._id)}
+              onLike={() => {}}
+              onComment={() =>
+                setActiveCommentsPostId((prev) =>
+                  prev === post._id ? null : post._id,
+                )
+              }
+              onAddComment={() => {}}
+            />
+          );
+        })}
       </div>
 
       <div className={styles.allUpdates}>
@@ -145,10 +112,6 @@ export default function Home() {
           You have viewed all new publications
         </p>
       </div>
-
-      {/* {isNotificationsOpen && (
-        <NotificationPanel onClose={closeNotifications} />
-      )} */}
     </main>
   );
 }

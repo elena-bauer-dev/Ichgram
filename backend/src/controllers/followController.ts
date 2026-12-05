@@ -1,6 +1,9 @@
 import type { Request, Response } from 'express';
 import mongoose from 'mongoose';
 
+import Notification from '../models/notificationModel.js';
+import { notify } from '../utils/notify.js';
+
 import Follow from '../models/followModel.js';
 import User from '../models/userModel.js';
 
@@ -61,6 +64,11 @@ export const followUser = async (
     const follow = await Follow.create({
       follower: req.userId,
       following: targetUserId,
+    });
+    await notify({
+      recipient: targetUserId,
+      sender: req.userId,
+      type: 'follow',
     });
 
     res.status(201).json({
@@ -124,6 +132,12 @@ export const unfollowUser = async (
       return;
     }
 
+    await Notification.deleteOne({
+      sender: req.userId,
+      recipient: targetUserId,
+      type: 'follow',
+    });
+
     res.status(200).json({
       message: 'User unfollowed successfully',
     });
@@ -167,7 +181,7 @@ export const getFollowers = async (
     const follows = await Follow.find({
       following: userId,
     })
-      .populate('follower', 'username fullName')
+      .populate('follower', 'username fullName avatar')
       .sort({ createdAt: -1 });
 
     res.status(200).json({
@@ -214,7 +228,7 @@ export const getFollowing = async (
     const follows = await Follow.find({
       follower: userId,
     })
-      .populate('following', 'username fullName')
+      .populate('following', 'username fullName avatar')
       .sort({ createdAt: -1 });
 
     res.status(200).json({

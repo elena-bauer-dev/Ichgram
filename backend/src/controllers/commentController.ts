@@ -1,6 +1,9 @@
 import type { Request, Response } from 'express';
 import mongoose from 'mongoose';
 
+import Notification from '../models/notificationModel.js';
+import { notify } from '../utils/notify.js';
+
 import Comment from '../models/commentsModel.js';
 import Post from '../models/postModel.js';
 
@@ -17,7 +20,7 @@ export const createComment = async (
     }
 
     const postId = req.params.postId;
-    const { text, parentComment } = req.body;
+    const { text, parentComment } = req.body ?? {};
 
     if (
       typeof postId !== 'string' ||
@@ -82,8 +85,14 @@ export const createComment = async (
       text: text.trim(),
       parentComment: parentComment ?? null,
     });
-
-    await comment.populate('author', 'username fullName');
+    await notify({
+      recipient: post.author.toString(),
+      sender: req.userId,
+      type: 'comment',
+      post: postId,
+      comment: comment._id.toString(),
+    });
+    await comment.populate('author', 'username fullName avatar');
 
     res.status(201).json({
       message: 'Comment created successfully',
@@ -130,7 +139,7 @@ export const getPostComments = async (
       post: postId,
       parentComment: null,
     })
-      .populate('author', 'username fullName')
+      .populate('author', 'username fullName avatar')
       .sort({ createdAt: -1 });
 
     res.status(200).json({
@@ -175,7 +184,7 @@ export const getCommentReplies = async (
     const replies = await Comment.find({
       parentComment: commentId,
     })
-      .populate('author', 'username fullName')
+      .populate('author', 'username fullName avatar')
       .sort({ createdAt: 1 });
 
     res.status(200).json({
@@ -226,6 +235,11 @@ export const deleteComment = async (
       });
       return;
     }
+
+    await Promise.all([
+      Comment.deleteMany({ parentComment: comment._id }),
+      Notification.deleteOne({ comment: comment._id }),
+    ]);
 
     res.status(200).json({
       message: 'Comment deleted successfully',

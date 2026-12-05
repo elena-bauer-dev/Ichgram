@@ -6,42 +6,29 @@ import Phone from '../../assets/images/photos/phone.png';
 import ICHGRAM from '../../assets/icons/decorative/ICHGRAM.png';
 import Button from '../../components/UIcomponents/Button/Button';
 
+import { useAppDispatch, useAppSelector } from '../../app/hooks';
+import { loginUser } from '../../features/auth/authSlice';
+
 export default function Login() {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+
+  const { loading, error } = useAppSelector((state) => state.auth);
 
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
 
   const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setError('');
 
     try {
-      const response = await fetch('http://localhost:5000/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          identifier,
-          password,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Login failed');
-      }
-
-      localStorage.setItem('token', data.token);
-
+      await dispatch(loginUser({ identifier, password })).unwrap();
       navigate('/');
-    } catch (error) {
-      setError(error instanceof Error ? error.message : 'Something went wrong');
+    } catch {
+      // Ошибка отображается через Redux state
     }
   };
+
   return (
     <div className={styles.wrapper}>
       <div className={styles.phoneSection}>
@@ -88,8 +75,9 @@ export default function Login() {
             <Button
               className={styles.loginButton}
               type="submit"
+              disabled={loading}
             >
-              Log in
+              {loading ? 'Logging in...' : 'Log in'}
             </Button>
 
             <div className={styles.divider}>OR</div>
@@ -106,7 +94,7 @@ export default function Login() {
             className={styles.signUp}
             to="/register"
           >
-            Log in
+            Sign up
           </Link>
         </div>
       </div>

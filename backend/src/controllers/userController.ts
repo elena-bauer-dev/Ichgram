@@ -20,7 +20,7 @@ export const getProfile = async (req: Request, res: Response) => {
       Post.countDocuments({ author: user._id }),
       Follow.countDocuments({ following: user._id }),
       Follow.countDocuments({ follower: user._id }),
-      Follow.exists({ following: user._id, follower: user._id }),
+      Follow.exists({ follower: req.userId, following: user._id }),
     ]);
   res.json({
     user,
@@ -43,6 +43,8 @@ export const getUserPosts = async (req: Request, res: Response) => {
   const posts = await Post.find({ author: user._id })
     .sort({ createdAt: -1 })
     .select('media createdAt');
+
+    res.json({ posts });
 };
 
 export const updateMe = async (req: Request, res: Response) => {

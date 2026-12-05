@@ -13,9 +13,13 @@ const router = Router();
 
 router.use(authMiddleware);
 
-router.patch('/me', upload.single('avatar'), updateMe);
-router.delete('/me', deleteCurrentUser);
+// Protected routes
+router.patch('/me', authMiddleware, upload.single('avatar'), updateMe);
+router.delete('/me', authMiddleware, deleteCurrentUser);
+// router.patch('/me', upload.single('avatar'), updateMe);
+// router.delete('/me', deleteCurrentUser);
 
+// Public routes
 router.get('/:username', getProfile);
 router.get('/:username/posts', getUserPosts);
 

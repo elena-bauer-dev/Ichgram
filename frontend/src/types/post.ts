@@ -25,3 +25,25 @@ export type InteractablePost = {
   likes: number;
   comments: Comment[];
 };
+
+export type PostAuthor = {
+  _id: string;
+  username: string;
+  fullName: string;
+  avatar: string;
+};
+
+export type ApiPost = {
+  _id: string;
+  author: PostAuthor;
+  media: {
+    url: string;
+    type: 'image' | 'video';
+  }[];
+  caption?: string;
+  createdAt: string;
+  updatedAt: string;
+  likesCount: number;
+  commentsCount: number;
+  isLiked: boolean;
+};

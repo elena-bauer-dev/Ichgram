@@ -6,7 +6,7 @@ import clsx from 'clsx';
 import styles from './ChatWindow.module.scss';
 
 type Message = {
-  id: number;
+  _id: string;
   text: string;
   isOwn: boolean;
   avatar?: string;
@@ -18,8 +18,8 @@ type ChatWindowProps = {
   ownAvatar: string;
   messages: Message[];
   onSendMessage: (text: string) => void;
-  onDeleteMessage: (messageId: number) => void;
-  onEditMessage: (messageId: number, newText: string) => void;
+  onDeleteMessage: (messageId: string) => void;
+  onEditMessage: (messageId: string, newText: string) => void;
   onBack: () => void;
   className?: string;
 };
@@ -37,11 +37,11 @@ export default function ChatWindow({
 }: ChatWindowProps) {
   const [messageText, setMessageText] = useState('');
   const [isEmojiPickerOpen, setIsEmojiPickerOpen] = useState(false);
-  const [editingMessageId, setEditingMessageId] = useState<number | null>(null);
+  const [editingMessageId, setEditingMessageId] = useState<string | null>(null);
   const [editingText, setEditingText] = useState('');
 
   const handleStartEdit = (message: Message) => {
-    setEditingMessageId(message.id);
+    setEditingMessageId(message._id);
     setEditingText(message.text);
   };
   const handleSaveEdit = () => {
@@ -105,7 +105,7 @@ export default function ChatWindow({
         <div className={styles.messages}>
           {messages.map((message) => (
             <div
-              key={message.id}
+              key={message._id}
               className={
                 message.isOwn ? styles.sentMessage : styles.receivedMessage
               }
@@ -118,7 +118,7 @@ export default function ChatWindow({
               )}
 
               <div className={styles.messageContent}>
-                {editingMessageId === message.id ? (
+                {editingMessageId === message._id ? (
                   <div className={styles.editMessage}>
                     <input
                       value={editingText}
@@ -152,7 +152,7 @@ export default function ChatWindow({
                   <div className={styles.messageBubble}>{message.text}</div>
                 )}
 
-                {message.isOwn && editingMessageId !== message.id && (
+                {message.isOwn && editingMessageId !== message._id && (
                   <div className={styles.messageActions}>
                     <button
                       type="button"
@@ -163,7 +163,7 @@ export default function ChatWindow({
 
                     <button
                       type="button"
-                      onClick={() => onDeleteMessage(message.id)}
+                      onClick={() => onDeleteMessage(message._id)}
                     >
                       Delete
                     </button>

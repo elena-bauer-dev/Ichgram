@@ -1,4 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
+import AuthInitializer from './components/AuthInitializer/AuthInitializer';
+import SocketInitializer from './features/SocketInitializer';
 import MainLayout from './layouts/MainLayout/MainLayout';
 import Login from './pages/Login/Login';
 import Register from './pages/Register/Register';
@@ -13,50 +15,54 @@ import AnotherProfile from './pages/AnotherProfile/AnotherProfile';
 
 export default function App() {
   return (
-    <Routes>
-      <Route
-        path="/login"
-        element={<Login />}
-      />
-      <Route
-        path="/register"
-        element={<Register />}
-      />
-      <Route
-        path="/reset"
-        element={<ResetPassword />}
-      />
+    <AuthInitializer>
+      <SocketInitializer>
+        <Routes>
+          <Route
+            path="/login"
+            element={<Login />}
+          />
+          <Route
+            path="/register"
+            element={<Register />}
+          />
+          <Route
+            path="/reset"
+            element={<ResetPassword />}
+          />
 
-      <Route element={<MainLayout />}>
-        <Route
-          path="/"
-          element={<Home />}
-        />
-        <Route
-          path="/explore"
-          element={<Explore />}
-        />
-        <Route
-          path="/messages"
-          element={<Messages />}
-        />
-        <Route
-          path="/profile"
-          element={<Profile />}
-        />
-        <Route
-          path="/profile/nikita"
-          element={<AnotherProfile />}
-        />
-        <Route
-          path="/accounts/edit"
-          element={<EditProfile />}
-        />
-        <Route
-          path="*"
-          element={<NotFound />}
-        />
-      </Route>
-    </Routes>
+          <Route element={<MainLayout />}>
+            <Route
+              path="/"
+              element={<Home />}
+            />
+            <Route
+              path="/explore"
+              element={<Explore />}
+            />
+            <Route
+              path="/messages"
+              element={<Messages />}
+            />
+            <Route
+              path="/profile"
+              element={<Profile />}
+            />
+            <Route
+              path="/profile/nikita"
+              element={<AnotherProfile />}
+            />
+            <Route
+              path="/accounts/edit"
+              element={<EditProfile />}
+            />
+            <Route
+              path="*"
+              element={<NotFound />}
+            />
+          </Route>
+        </Routes>
+      </SocketInitializer>
+    </AuthInitializer>
   );
 }
