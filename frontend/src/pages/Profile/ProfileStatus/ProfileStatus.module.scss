@@ -22,3 +22,22 @@
 .statLabel {
   color: $color-text;
 }
+
+@media (min-width: 768px) and (max-width: 1263px) {
+  .profileStatus {
+    gap: 24px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .profileStatus {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12px;
+  }
+
+  .statItem {
+    gap: 4px;
+  }
+}

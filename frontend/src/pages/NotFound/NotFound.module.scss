@@ -15,3 +15,30 @@
   width: 100%;
   max-width: 760px;
 }
+
+@media (min-width: 768px) and (max-width: 1263px) {
+  .notFound {
+    padding: 48px 24px;
+  }
+
+  .notFoundContent {
+    max-width: 700px;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .notFound {
+    min-height: 100%;
+    padding: 40px 20px;
+    align-items: center;
+  }
+
+  .notFoundContent {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    max-width: 420px;
+  }
+}

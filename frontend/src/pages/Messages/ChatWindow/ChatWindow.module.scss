@@ -122,9 +122,13 @@
 .receivedMessage {
   align-self: flex-start;
 }
-
+.sentMessage .messageAvatar {
+  align-self: flex-start;
+  margin-top: 0;
+}
 .sentMessage {
   align-self: flex-end;
+  gap: 11px;
 }
 
 .receivedMessage img,
@@ -221,11 +225,13 @@
 
 .messageActions {
   display: flex;
+  justify-content: flex-end;
   gap: 8px;
   opacity: 0;
   transition: opacity 0.2s ease;
 
   button {
+    padding: 0;
     border: none;
     background: transparent;
     color: $color-text-secondary;
@@ -256,5 +262,135 @@
 
   button {
     cursor: pointer;
+  }
+}
+.messageContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 397px;
+  min-width: 0;
+}
+
+/* Back button — hidden on Desktop */
+.backButton {
+  display: none;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .chatWindow {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    flex: 1;
+  }
+
+  .chatHeader {
+    height: 56px;
+    min-height: 56px;
+    padding: 0 14px;
+    gap: 12px;
+  }
+
+  .backButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    font-size: 26px;
+    color: $color-text;
+    cursor: pointer;
+  }
+
+  .userInfo {
+    gap: 9px;
+  }
+
+  .userInfo img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .chatContent {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .chatProfile {
+    margin-top: 20px;
+  }
+
+  .chatProfile img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .chatProfile h3 {
+    margin-top: 10px;
+    font-size: $font-size-16;
+  }
+
+  .viewProfileButton {
+    margin-top: 12px;
+  }
+
+  .messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin-top: 20px;
+    padding: 0 12px 12px;
+    gap: 14px;
+  }
+
+  .messageContent {
+    max-width: 82%;
+  }
+
+  .messageBubble {
+    max-width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .receivedMessage img,
+  .sentMessage img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .messageActions {
+    opacity: 1;
+  }
+
+  .chatInput {
+    padding: 10px 12px 12px;
+  }
+
+  .messageInputWrapper {
+    height: 44px;
+    padding: 0 8px;
+  }
+
+  .emojiPicker {
+    left: 12px;
+    width: min(320px, calc(100vw - 24px));
+  }
+
+  .editMessage {
+    flex-wrap: wrap;
+  }
+
+  .editMessage input {
+    min-width: 0;
+    width: 100%;
   }
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import EmojiPicker from 'emoji-picker-react';
+import clsx from 'clsx';
 
 import styles from './ChatWindow.module.scss';
 
@@ -19,6 +20,8 @@ type ChatWindowProps = {
   onSendMessage: (text: string) => void;
   onDeleteMessage: (messageId: number) => void;
   onEditMessage: (messageId: number, newText: string) => void;
+  onBack: () => void;
+  className?: string;
 };
 
 export default function ChatWindow({
@@ -29,6 +32,8 @@ export default function ChatWindow({
   onSendMessage,
   onDeleteMessage,
   onEditMessage,
+  onBack,
+  className,
 }: ChatWindowProps) {
   const [messageText, setMessageText] = useState('');
   const [isEmojiPickerOpen, setIsEmojiPickerOpen] = useState(false);
@@ -60,8 +65,16 @@ export default function ChatWindow({
   };
 
   return (
-    <section className={styles.chatWindow}>
+    <section className={clsx(styles.chatWindow, className)}>
       <header className={styles.chatHeader}>
+        <button
+          type="button"
+          className={styles.backButton}
+          onClick={onBack}
+          aria-label="Back to chats"
+        >
+          ←
+        </button>
         <div className={styles.userInfo}>
           <img
             src={avatar}
@@ -104,58 +117,59 @@ export default function ChatWindow({
                 />
               )}
 
-              {editingMessageId === message.id ? (
-                <div className={styles.editMessage}>
-                  <input
-                    value={editingText}
-                    onChange={(event) => setEditingText(event.target.value)}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter') {
-                        event.preventDefault();
-                        handleSaveEdit();
-                      }
-                    }}
-                  />
+              <div className={styles.messageContent}>
+                {editingMessageId === message.id ? (
+                  <div className={styles.editMessage}>
+                    <input
+                      value={editingText}
+                      onChange={(event) => setEditingText(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter') {
+                          event.preventDefault();
+                          handleSaveEdit();
+                        }
+                      }}
+                    />
 
-                  <button
-                    type="button"
-                    onClick={handleSaveEdit}
-                  >
-                    Save
-                  </button>
+                    <button
+                      type="button"
+                      onClick={handleSaveEdit}
+                    >
+                      Save
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditingMessageId(null);
-                      setEditingText('');
-                    }}
-                  >
-                    Cancel
-                  </button>
-                </div>
-              ) : (
-                <div className={styles.messageBubble}>{message.text}</div>
-              )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingMessageId(null);
+                        setEditingText('');
+                      }}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                ) : (
+                  <div className={styles.messageBubble}>{message.text}</div>
+                )}
 
-              {message.isOwn && editingMessageId !== message.id && (
-                <div className={styles.messageActions}>
-                  <button
-                    type="button"
-                    onClick={() => handleStartEdit(message)}
-                  >
-                    Edit
-                  </button>
+                {message.isOwn && editingMessageId !== message.id && (
+                  <div className={styles.messageActions}>
+                    <button
+                      type="button"
+                      onClick={() => handleStartEdit(message)}
+                    >
+                      Edit
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={() => onDeleteMessage(message.id)}
-                  >
-                    Delete
-                  </button>
-                </div>
-              )}
-
+                    <button
+                      type="button"
+                      onClick={() => onDeleteMessage(message.id)}
+                    >
+                      Delete
+                    </button>
+                  </div>
+                )}
+              </div>
               {message.isOwn && (
                 <img
                   className={styles.messageAvatar}

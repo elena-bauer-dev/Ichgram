@@ -156,7 +156,7 @@ export const getPostLikes = async (
 
     const [likes, totalLikes] = await Promise.all([
       Like.find({ post: postId })
-        .populate('user', 'username fullname')
+        .populate('user', 'username fullName')
         .sort({ createdAt: -1 }),
 
       Like.countDocuments({ post: postId }),

@@ -22,3 +22,24 @@
 .statLabel {
   color: $color-text;
 }
+
+// Tablet
+@media (min-width: 768px) and (max-width: 1263px) {
+  .profileStatus {
+    gap: 24px;
+    font-size: 15px;
+  }
+}
+
+// Mobile
+@media (max-width: 767px) {
+  .profileStatus {
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 14px;
+  }
+
+  .statItem {
+    gap: 4px;
+  }
+}

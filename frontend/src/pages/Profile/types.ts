@@ -5,6 +5,7 @@ export type Comment = {
   text: string;
   time: string;
   likes: number;
+  isLiked: boolean;
 };
 
 export type Post = {

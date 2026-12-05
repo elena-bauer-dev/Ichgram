@@ -29,9 +29,9 @@ export const searchUsers = async (
     );
 
     const users = await User.find({
-      $or: [{ username: regex }, { fullname: regex }],
+      $or: [{ username: regex }, { fullName: regex }],
     })
-      .select('username fullname createdAt')
+      .select('username fullName createdAt')
       .limit(20)
       .sort({ username: 1 });
 
@@ -71,7 +71,7 @@ export const searchPosts = async (
     );
 
     const posts = await Post.find({ caption: regex })
-      .populate('author', 'username fullname')
+      .populate('author', 'username fullName')
       .sort({ createdAt: -1 })
       .limit(20);
 

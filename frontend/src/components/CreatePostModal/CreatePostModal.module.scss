@@ -13,8 +13,6 @@
 }
 
 .modal {
-  // width: 913px;
-  // height: 564px;
   width: min(95vw, 913px);
   height: min(90vh, 564px);
 
@@ -43,18 +41,6 @@
     font-weight: 600;
   }
 }
-
-// .closeButton {
-//   position: absolute;
-//   right: 15px;
-
-//   border: none;
-//   background: transparent;
-
-//   font-size: 26px;
-//   line-height: 1;
-//   cursor: pointer;
-// }
 
 .modalContent {
   display: flex;
@@ -90,8 +76,6 @@
 }
 
 .postDetails {
-  // width: 340px;
-  // width: 37%;
   flex: 0 0 37%;
   min-height: 0;
   height: 100%;
@@ -163,7 +147,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  // margin-top: auto;
   padding: 12px 16px;
 
   color: $color-text-secondary;

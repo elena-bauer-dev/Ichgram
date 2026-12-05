@@ -11,7 +11,7 @@
   flex-direction: column;
   gap: 3px;
   color: $color-text;
-  font-size: 16px;
+  font-size: $font-size-16;
   line-height: 1.4;
 }
 
@@ -20,8 +20,8 @@
   align-items: center;
   gap: 8px;
   margin-top: 24px;
-  color: #00376b;
-  font-size: 16px;
+  color: $color-link-dark;
+  font-size: $font-size-16;
   font-weight: 600;
   text-decoration: none;
 
@@ -31,6 +31,40 @@
 }
 
 .linkIcon {
-  font-size: 20px;
+  font-size: $font-size-20;
   font-weight: 400;
+}
+
+@media (min-width: 768px) and (max-width: 1263px) {
+  .bio {
+    font-size: $font-size-15;
+  }
+
+  .website {
+    margin-top: 20px;
+    font-size: $font-size-15;
+  }
+}
+
+@media (max-width: 767px) {
+  .profileInfo {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .bio {
+    font-size: $font-size-14;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .website {
+    gap: 6px;
+    margin-top: 16px;
+    font-size: $font-size-14;
+  }
+
+  .linkIcon {
+    flex-shrink: 0;
+  }
 }

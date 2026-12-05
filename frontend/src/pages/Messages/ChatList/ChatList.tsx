@@ -20,12 +20,14 @@ type ChatListProps = {
   chats: Chat[];
   activeChatId: number;
   onChatSelect: (chatId: number) => void;
+  className?: string;
 };
 
 export default function ChatList({
   chats,
   activeChatId,
   onChatSelect,
+  className,
 }: ChatListProps) {
   const formatMessageTime = (timestamp: number) => {
     const diff = Math.max(0, Date.now() - timestamp);
@@ -44,16 +46,14 @@ export default function ChatList({
     return new Date(timestamp).toLocaleDateString();
   };
   return (
-    <aside className={styles.chatList}>
+    <aside className={clsx(styles.chatList, className)}>
       <h2 className={styles.title}>itcareerhub</h2>
       <ul className={styles.list}>
         {chats.map((chat) => {
           const lastMessage = chat.messages[chat.messages.length - 1];
 
           const preview = lastMessage
-            ? lastMessage.isOwn
-              ? 'You sent a message.'
-              : `${chat.username} sent a message.`
+            ? `${chat.username} received a message.`
             : 'No messages yet';
 
           const messageTime = lastMessage

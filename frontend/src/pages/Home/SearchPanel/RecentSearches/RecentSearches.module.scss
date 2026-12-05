@@ -52,3 +52,45 @@
   color: #8e8e8e;
   font-size: 13px;
 }
+
+// Tablet
+@media (min-width: 768px) and (max-width: 1263px) {
+  .recentSearches {
+    margin-top: 20px;
+  }
+
+  .list {
+    gap: 14px;
+  }
+}
+
+// Mobile
+@media (max-width: 767px) {
+  .recentSearches {
+    margin-top: 20px;
+  }
+
+  .header {
+    h3 {
+      font-size: 15px;
+    }
+
+    button {
+      font-size: 13px;
+    }
+  }
+
+  .list {
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .searchItem {
+    min-height: 36px;
+    font-size: 14px;
+  }
+
+  .emptyMessage {
+    margin-top: 16px;
+  }
+}

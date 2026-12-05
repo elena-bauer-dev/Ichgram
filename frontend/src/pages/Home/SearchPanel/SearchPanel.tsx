@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import styles from './SearchPanel.module.scss';
 
 import SearchInput from './SearchInput/SearchInput';
@@ -13,6 +14,7 @@ type SearchPanelProps = {
 };
 
 export default function SearchPanel({ onClose }: SearchPanelProps) {
+  const navigate = useNavigate();
   const [searchValue, setSearchValue] = useState('');
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
 
@@ -36,6 +38,8 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
       username,
       ...prev.filter((item) => item !== username),
     ]);
+    navigate(`/profile/${username.toLowerCase()}`);
+    onClose();
   };
 
   const handleClearSearches = () => {

@@ -1,164 +1,68 @@
 import type { Request, Response } from 'express';
-import mongoose from 'mongoose';
 import User from '../models/userModel.js';
+import Post from '../models/postModel.js';
+import Follow from '../models/followModel.js';
+import { saveImage } from '../utils/saveImage.js';
 
-// GET /api/users/me
-// Get current authenticated user
-export const getCurrentUser = async (
-  req: Request,
-  res: Response,
-): Promise<void> => {
-  try {
-    const user = await User.findById(req.userId).select('-password');
+// GET /api/users/:username
+export const getProfile = async (req: Request, res: Response) => {
+  const user = await User.findOne({
+    username: String(req.params.username).toLowerCase(),
+  }).select('-email');
 
-    if (!user) {
-      res.status(404).json({
-        message: 'User not found',
-      });
-      return;
-    }
-
-    res.status(200).json({
-      user: {
-        id: user._id,
-        username: user.username,
-        fullName: user.fullName,
-        email: user.email,
-        createdAt: user.createdAt,
-        updatedAt: user.updatedAt,
-      },
-    });
-  } catch (error) {
-    console.error('Get current user error:', error);
-
-    res.status(500).json({
-      message: 'Internal server error',
-    });
+  if (!user) {
+    res.status(404).json({ message: 'User not found' });
+    return;
   }
+
+  const [postsCount, followersCount, followingCount, isFollowing] =
+    await Promise.all([
+      Post.countDocuments({ author: user._id }),
+      Follow.countDocuments({ following: user._id }),
+      Follow.countDocuments({ follower: user._id }),
+      Follow.exists({ following: user._id, follower: user._id }),
+    ]);
+  res.json({
+    user,
+    postsCount,
+    followersCount,
+    followingCount,
+    isFollowing: Boolean(isFollowing),
+  });
 };
 
-// GET /api/users/:id
-// Get user profile by ID
-export const getUserById = async (
-  req: Request,
-  res: Response,
-): Promise<void> => {
-  try {
-    const id = req.params.id;
+export const getUserPosts = async (req: Request, res: Response) => {
+  const user = await User.findOne({
+    username: String(req.params.username).toLowerCase(),
+  });
 
-    if (typeof id !== 'string' || !mongoose.Types.ObjectId.isValid(id)) {
-      res.status(400).json({
-        message: 'Invalid user ID',
-      });
-      return;
-    }
-
-    const user = await User.findById(id).select('username fullname createdAt');
-
-    if (!user) {
-      res.status(404).json({
-        message: 'User not found',
-      });
-      return;
-    }
-
-    res.status(200).json({
-      user: {
-        id: user._id,
-        username: user.username,
-        fullName: user.fullName,
-        createdAt: user.createdAt,
-      },
-    });
-  } catch (error) {
-    console.error('Get user error:', error);
-
-    res.status(500).json({
-      message: 'Internal server error',
-    });
+  if (!user) {
+    res.status(404).json({ message: 'User not found' });
+    return;
   }
+  const posts = await Post.find({ author: user._id })
+    .sort({ createdAt: -1 })
+    .select('media createdAt');
 };
 
-// PATCH /api/users/me
-// Update current authenticated user
-export const updateCurrentUser = async (
-  req: Request,
-  res: Response,
-): Promise<void> => {
-  try {
-    const { username, fullName, email } = req.body;
+export const updateMe = async (req: Request, res: Response) => {
+  const user = await User.findById(req.userId);
 
-    const updates: {
-      username?: string;
-      fullName?: string;
-      email?: string;
-    } = {};
-
-    if (username !== undefined) {
-      updates.username = username.trim().toLowerCase();
-    }
-
-    if (fullName !== undefined) {
-      updates.fullName = fullName.trim();
-    }
-
-    if (email !== undefined) {
-      updates.email = email.trim().toLowerCase();
-    }
-
-    if (Object.keys(updates).length === 0) {
-      res.status(400).json({
-        message: 'No fields provided for update',
-      });
-      return;
-    }
-
-    const user = await User.findByIdAndUpdate(req.userId, updates, {
-      new: true,
-      runValidators: true,
-    }).select('-password');
-
-    if (!user) {
-      res.status(404).json({
-        message: 'User not found',
-      });
-      return;
-    }
-
-    res.status(200).json({
-      message: 'Profile updated successfully',
-      user: {
-        id: user._id,
-        username: user.username,
-        fullName: user.fullName,
-        email: user.email,
-        updatedAt: user.updatedAt,
-      },
-    });
-  } catch (error) {
-    if (error instanceof mongoose.Error && error.name === 'ValidationError') {
-      res.status(400).json({
-        message: 'Validation error',
-      });
-      return;
-    }
-
-    if (
-      error instanceof mongoose.mongo.MongoServerError &&
-      error.code === 11000
-    ) {
-      res.status(409).json({
-        message: 'Username or email already exists',
-      });
-      return;
-    }
-
-    console.error('Update user error:', error);
-
-    res.status(500).json({
-      message: 'Internal server error',
-    });
+  if (!user) {
+    res.status(404).json({ message: 'User not found' });
+    return;
   }
+  const { fullName, username, bio, website } = req.body;
+  if (fullName !== undefined) user.fullName = String(fullName);
+  if (username !== undefined) user.username = String(username);
+  if (bio !== undefined) user.bio = String(bio);
+  if (website !== undefined) user.website = String(website);
+
+  if (req.file) {
+    user.avatar = await saveImage(req.file.buffer, 320);
+  }
+  await user.save();
+  res.json({ user });
 };
 
 // DELETE /api/users/me

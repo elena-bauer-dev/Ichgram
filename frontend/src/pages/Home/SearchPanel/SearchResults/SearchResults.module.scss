@@ -63,3 +63,39 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+// Tablet
+@media (min-width: 768px) and (max-width: 1263px) {
+  .searchResults {
+    margin-top: 20px;
+  }
+
+  .resultsList {
+    gap: 14px;
+  }
+}
+
+// Mobile
+@media (max-width: 767px) {
+  .searchResults {
+    margin-top: 20px;
+
+    h3 {
+      font-size: 15px;
+    }
+  }
+
+  .resultsList {
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .resultItem {
+    gap: 12px;
+
+    img {
+      width: 44px;
+      height: 44px;
+    }
+  }
+}

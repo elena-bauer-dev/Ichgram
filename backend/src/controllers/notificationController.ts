@@ -21,7 +21,7 @@ export const getNotifications = async (
 
     const [notifications, total, unreadCount] = await Promise.all([
       Notification.find({ recipient: req.userId })
-        .populate('sender', 'username fullname')
+        .populate('sender', 'username fullName')
         .populate('post', 'media caption')
         .populate('comment', 'text')
         .sort({ createdAt: -1 })

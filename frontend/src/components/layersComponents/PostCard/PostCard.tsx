@@ -1,7 +1,12 @@
 import styles from './PostCard.module.scss';
 
-import Like from '../../assets/icons/navigation/notifications.svg';
-import Comment from '../../assets/icons/interface/comments.svg';
+// import Like from '../../../assets/icons/navigation/notifications.svg';
+// import Comment from '../../../assets/icons/interface/comments.svg';
+
+import PostActions from '../PostInteractions/PostActions';
+import Comments from '../PostInteractions/Comments';
+
+import type { Comment } from '../../../types/post';
 
 type PostCardProps = {
   username: string;
@@ -9,8 +14,13 @@ type PostCardProps = {
   postTime: string;
   image: string;
   likes: number;
+  isLiked: boolean;
   caption: string;
-  comments: number;
+  comments: Comment[];
+  isCommentsOpen: boolean;
+  onLike: () => void;
+  onComment: () => void;
+  onAddComment: (text: string) => void;
 };
 
 export default function PostCard({
@@ -19,8 +29,13 @@ export default function PostCard({
   postTime,
   image,
   likes,
+  isLiked,
   caption,
   comments,
+  isCommentsOpen,
+  onLike,
+  onComment,
+  onAddComment,
 }: PostCardProps) {
   return (
     <article className={styles.postCard}>
@@ -55,33 +70,13 @@ export default function PostCard({
         />
       </div>
 
-      <div className={styles.postActions}>
-        <button
-          className={styles.actionButton}
-          type="button"
-          aria-label="Like"
-        >
-          <img
-            src={Like}
-            alt=""
-          />
-        </button>
-
-        <button
-          className={styles.actionButton}
-          type="button"
-          aria-label="Comment"
-        >
-          <img
-            src={Comment}
-            alt=""
-          />
-        </button>
-      </div>
-
-      <div className={styles.postStatus}>
-        <strong>{likes.toLocaleString('en-US')} likes</strong>
-      </div>
+      <PostActions
+        isLiked={isLiked}
+        likes={likes}
+        commentsCount={comments.length}
+        onLike={onLike}
+        onComment={onComment}
+      />
 
       <div className={styles.postCaption}>
         <strong className={styles.captionUsername}>{username}</strong>
@@ -89,17 +84,21 @@ export default function PostCard({
         <span className={styles.captionText}>{caption}</span>
       </div>
 
-      <div className={styles.postComments}>
-        <span className={styles.commentPreview}>heyyyyy</span>
-
-        <span className={styles.moreComments}>| M... more</span>
-      </div>
+      {isCommentsOpen && (
+        <Comments
+          comments={comments}
+          onAddComment={onAddComment}
+        />
+      )}
 
       <button
         className={styles.viewComments}
         type="button"
+        onClick={onComment}
       >
-        View all comments ({comments})
+        {isCommentsOpen
+          ? 'Hide comments'
+          : `View all comments (${comments.length})`}
       </button>
       <div className={styles.postDivider}></div>
     </article>

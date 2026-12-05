@@ -22,21 +22,24 @@ export default function ProfileHeader() {
           <h2 className={styles.username}>itcareerhub</h2>
           <ProfileActions />
         </div>
+        <div className={styles.profileStatus}>
+          <ProfileStatus
+            posts={129}
+            followers={9993}
+            following={59}
+          />
+        </div>
 
-        <ProfileStatus
-          posts={129}
-          followers={9993}
-          following={59}
-        />
-
-        <ProfileInfo
-          bio={[
-            '• Guaranteed career support and job placement at leading IT companies',
-            '• Graduates earn from €45K per year',
-            '• Free consultation',
-          ]}
-          website="https://itcareerhub.de/ru/o-nas"
-        />
+        <div className={styles.profileInfo}>
+          <ProfileInfo
+            bio={[
+              '• Guaranteed career support and job placement at leading IT companies',
+              '• Graduates earn from €45K per year',
+              '• Free consultation',
+            ]}
+            website="https://itcareerhub.de/ru/o-nas"
+          />
+        </div>
       </div>
     </section>
   );

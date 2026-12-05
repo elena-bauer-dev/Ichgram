@@ -46,7 +46,7 @@
 
 .time {
   margin-top: 2px;
-  font-size: 11px;
+  font-size: $font-size-11;
   color: #8e8e8e;
 }
 
@@ -56,4 +56,42 @@
   flex-shrink: 0;
   border-radius: 8px;
   object-fit: cover;
+}
+@media (min-width: 768px) and (max-width: 1263px) {
+  .avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .thumbnail {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .notificationItem {
+    gap: 10px;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .message {
+    font-size: $font-size-13;
+    line-height: 18px;
+    overflow-wrap: anywhere;
+  }
+
+  .thumbnail {
+    width: 40px;
+    height: 40px;
+  }
+
+  .actionIcon {
+    width: 28px;
+    height: 28px;
+  }
 }

@@ -67,6 +67,7 @@ export default function Messages() {
   }, [chats]);
 
   const [activeChatId, setActiveChatId] = useState(initialChats[0].id);
+  const [isMobileChatOpen, setIsMobileChatOpen] = useState(false);
 
   const activeChat = chats.find((chat) => chat.id === activeChatId);
 
@@ -126,11 +127,19 @@ export default function Messages() {
   };
 
   return (
-    <div className={styles.messages}>
+    <div
+      className={`${styles.messages} ${
+        isMobileChatOpen ? styles.mobileChatOpen : ''
+      }`}
+    >
       <ChatList
         chats={chats}
         activeChatId={activeChatId}
-        onChatSelect={setActiveChatId}
+        onChatSelect={(chatId) => {
+          setActiveChatId(chatId);
+          setIsMobileChatOpen(true);
+        }}
+        className={isMobileChatOpen ? styles.hideOnMobile : ''}
       />
 
       {activeChat && (
@@ -142,6 +151,8 @@ export default function Messages() {
           onSendMessage={handleSendMessage}
           onDeleteMessage={handleDeleteMessage}
           onEditMessage={handleEditMessage}
+          onBack={() => setIsMobileChatOpen(false)}
+          className={isMobileChatOpen ? styles.showOnMobile : ''}
         />
       )}
     </div>

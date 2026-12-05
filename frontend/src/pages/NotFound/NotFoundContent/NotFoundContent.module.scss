@@ -20,3 +20,44 @@
   line-height: 1.4;
   color: $color-text-secondary;
 }
+
+@media (min-width: 768px) and (max-width: 1263px) {
+  .notFoundText {
+    margin-top: 0;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .errorTitle {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  .errorDescription {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 767px) {
+  .notFoundText {
+    width: 100%;
+    margin-top: 0;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .errorTitle {
+    width: 100%;
+    font-size: 25px;
+    line-height: 1.25;
+    text-align: left;
+  }
+
+  .errorDescription {
+    width: 100%;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+  }
+}

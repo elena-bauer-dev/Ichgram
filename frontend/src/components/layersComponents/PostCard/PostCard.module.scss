@@ -1,11 +1,11 @@
-@use '../../styles/variables' as *;
+@use '../../../styles/variables' as *;
 
 .postCard {
   width: 100%;
+  max-width: 674px;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  // border-bottom: 1px solid $color-border;
 }
 
 .postHeader {
@@ -20,8 +20,8 @@
 }
 
 .userAvatar {
-  width: 36px;
-  height: 36px;
+  width: 37px;
+  height: 37px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid #e1306c;
@@ -140,4 +140,77 @@
   margin-top: 37px;
   margin-bottom: 25px;
   border-bottom: 1px solid $color-border;
+}
+
+@media (max-width: 767px) {
+  .postCard {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .postHeader {
+    width: 100%;
+  }
+
+  .userInfo {
+    width: 100%;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .userAvatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .postMeta {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .followButton {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .imageWrapper {
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .postImage {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .postActions {
+    gap: 16px;
+    margin-top: 10px;
+  }
+
+  .actionButton {
+    width: 24px;
+    height: 24px;
+  }
+
+  .postCaption {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    line-height: 1.4;
+  }
+
+  .captionText {
+    overflow-wrap: anywhere;
+  }
+
+  .viewComments {
+    margin-top: 8px;
+  }
+
+  .postDivider {
+    margin-top: 24px;
+    margin-bottom: 16px;
+  }
 }

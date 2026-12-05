@@ -147,3 +147,86 @@
   font-size: $font-size-12;
   text-align: center;
 }
+
+@media (min-width: 768px) and (max-width: 1263px) {
+  .wrapper {
+    max-width: 760px;
+    padding: 60px 24px;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .phoneSection {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .loginPanel {
+    flex: 0 1 350px;
+    min-width: 0;
+  }
+
+  .loginCard {
+    padding: 28px 24px;
+  }
+
+  .logo {
+    width: 160px;
+  }
+
+  .forgotPassword {
+    margin-top: 60px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wrapper {
+    width: 100%;
+    min-height: 100dvh;
+    padding: 40px 20px 24px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .phoneSection {
+    display: none;
+  }
+
+  .loginPanel {
+    width: 100%;
+    max-width: 350px;
+    flex: none;
+  }
+
+  .loginCard {
+    min-height: auto;
+    padding: 28px 24px;
+  }
+
+  .logo {
+    width: 160px;
+    margin-bottom: 28px;
+  }
+
+  .input {
+    height: 42px;
+    font-size: 13px;
+  }
+
+  .loginButton {
+    min-height: 38px;
+  }
+
+  .divider {
+    margin-top: 22px;
+  }
+
+  .forgotPassword {
+    margin-top: 48px;
+  }
+
+  .signupCard {
+    min-height: 58px;
+    flex-wrap: wrap;
+  }
+}

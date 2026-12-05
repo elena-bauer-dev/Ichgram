@@ -1,0 +1,57 @@
+@use '../../../styles/variables' as *;
+
+.commentForm {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid $color-input-third;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+
+    &::placeholder {
+      color: #8e8e8e;
+    }
+  }
+
+  button {
+    border: none;
+    background: transparent;
+    color: $color-primary;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .commentForm {
+    gap: 8px;
+    padding-top: 10px;
+
+    input {
+      min-width: 0;
+      font-size: 13px;
+      padding: 10px 0;
+    }
+
+    button {
+      flex-shrink: 0;
+      padding: 8px 4px;
+      font-size: 13px;
+    }
+  }
+}

@@ -49,14 +49,14 @@ export const getOrCreateConversation = async (
         $all: [currentUserId, targetUserId],
         $size: 2,
       },
-    }).populate('participants', 'username fullname');
+    }).populate('participants', 'username fullName');
 
     if (!conversation) {
       conversation = await Conversation.create({
         participants: [currentUserId, targetUserId],
       });
 
-      await conversation.populate('participants', 'username fullname');
+      await conversation.populate('participants', 'username fullName');
     }
 
     res.status(200).json({ conversation });
@@ -81,12 +81,12 @@ export const getConversations = async (
     const conversations = await Conversation.find({
       participants: req.userId,
     })
-      .populate('participants', 'username fullname')
+      .populate('participants', 'username fullName')
       .populate({
         path: 'lastMessage',
         populate: {
           path: 'sender',
-          select: 'username fullname',
+          select: 'username fullName',
         },
       })
       .sort({ updatedAt: -1 });
@@ -139,7 +139,7 @@ export const getMessages = async (
 
     const [messages, total] = await Promise.all([
       Message.find({ conversation: conversationId })
-        .populate('sender', 'username fullname')
+        .populate('sender', 'username fullName')
         .sort({ createdAt: -1 })
         .skip(skip)
         .limit(limit),
@@ -216,7 +216,7 @@ export const sendMessage = async (
     conversation.lastMessage = message._id;
     await conversation.save();
 
-    await message.populate('sender', 'username fullname');
+    await message.populate('sender', 'username fullName');
 
     res.status(201).json({
       message: 'Message sent successfully',

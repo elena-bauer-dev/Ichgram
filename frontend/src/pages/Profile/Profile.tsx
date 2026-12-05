@@ -1,4 +1,6 @@
+import { useSearchParams } from 'react-router-dom';
 import styles from './Profile.module.scss';
+import usePostInteractions from '../../hooks/usePostInteractions';
 import { useEffect, useState } from 'react';
 
 import ProfileHeader from './ProfileHeader/ProfileHeader';
@@ -20,8 +22,9 @@ import post10 from '../../assets/images/posts/post_10.png';
 import post11 from '../../assets/images/posts/post_11.png';
 import coachAvatar from '../../assets/images/Avatars/coach.jpg';
 import societyAvatar from '../../assets/images/Avatars/fsssociety.jpg';
+import ichLogo from '../../assets/icons/navigation/ich-logo.svg';
 
-const posts: Post[] = [
+const initialPosts: Post[] = [
   {
     id: 1,
     image: post1,
@@ -37,6 +40,7 @@ const posts: Post[] = [
         text: 'Wow, this is really amazing!',
         time: '23 h',
         likes: 3,
+        isLiked: false,
       },
       {
         id: 2,
@@ -45,6 +49,7 @@ const posts: Post[] = [
         text: 'This is really great!',
         time: '23 h',
         likes: 3,
+        isLiked: false,
       },
     ],
   },
@@ -141,7 +146,16 @@ const posts: Post[] = [
 ];
 
 export default function Profile() {
+  const {
+    posts,
+    setPosts,
+    likedPostIds,
+    handleLike,
+    handleCommentLike,
+    handleAddComment,
+  } = usePostInteractions<Post>(initialPosts);
   const [visibleCount, setVisibleCount] = useState(6);
+  const [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -158,20 +172,74 @@ export default function Profile() {
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
-  }, []);
-  const [selectedPost, setSelectedPost] = useState<Post | null>(null);
+  }, [posts.length]);
+  const postIdParam = searchParams.get('post');
+
+  const selectedPostId =
+    postIdParam && Number.isInteger(Number(postIdParam))
+      ? Number(postIdParam)
+      : null;
+
+  const selectedPost = posts.find((post) => post.id === selectedPostId);
+
+  const handleDeletePost = (postId: number) => {
+    setPosts((prevPosts) => prevPosts.filter((post) => post.id !== postId));
+
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete('post');
+        return next;
+      },
+      { replace: true },
+    );
+  };
+
+  const handleUpdatePost = (postId: number, caption: string) => {
+    setPosts((prevPosts) =>
+      prevPosts.map((post) =>
+        post.id === postId ? { ...post, caption } : post,
+      ),
+    );
+  };
   return (
     <div className={styles.profile}>
       <ProfileHeader />
 
       <ProfilePosts
         posts={posts.slice(0, visibleCount)}
-        onPostClick={(post) => setSelectedPost(post)}
+        onPostClick={(post) => {
+          setSearchParams(
+            (prev) => {
+              const next = new URLSearchParams(prev);
+              next.set('post', String(post.id));
+              return next;
+            },
+            { replace: true },
+          );
+        }}
       />
       {selectedPost && (
         <PostModal
           post={selectedPost}
-          onClose={() => setSelectedPost(null)}
+          isLiked={likedPostIds.includes(selectedPost.id)}
+          onClose={() => {
+            setSearchParams((prev) => {
+              const next = new URLSearchParams(prev);
+              next.delete('post');
+              return next;
+            });
+          }}
+          onDelete={handleDeletePost}
+          onUpdate={handleUpdatePost}
+          onLike={() => handleLike(selectedPost.id)}
+          onCommentLike={handleCommentLike}
+          onAddComment={(postId, text) =>
+            handleAddComment(postId, text, {
+              username: 'itcareerhub',
+              avatar: ichLogo,
+            })
+          }
         />
       )}
     </div>

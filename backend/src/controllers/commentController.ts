@@ -83,7 +83,7 @@ export const createComment = async (
       parentComment: parentComment ?? null,
     });
 
-    await comment.populate('author', 'username fullname');
+    await comment.populate('author', 'username fullName');
 
     res.status(201).json({
       message: 'Comment created successfully',
@@ -130,7 +130,7 @@ export const getPostComments = async (
       post: postId,
       parentComment: null,
     })
-      .populate('author', 'username fullname')
+      .populate('author', 'username fullName')
       .sort({ createdAt: -1 });
 
     res.status(200).json({
@@ -175,7 +175,7 @@ export const getCommentReplies = async (
     const replies = await Comment.find({
       parentComment: commentId,
     })
-      .populate('author', 'username fullname')
+      .populate('author', 'username fullName')
       .sort({ createdAt: 1 });
 
     res.status(200).json({

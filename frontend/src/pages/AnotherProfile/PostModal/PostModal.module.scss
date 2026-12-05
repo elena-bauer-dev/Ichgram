@@ -24,10 +24,9 @@
   cursor: pointer;
   z-index: 2;
 }
-
 .modal {
   display: flex;
-  width: min(90vw, 1050px);
+  width: 1140px;
   height: min(90vh, 722px);
   background: #fff;
   overflow: hidden;
@@ -56,8 +55,9 @@
 }
 
 .postInfo {
-  flex: 1;
-  min-width: 0;
+  flex: 0 0 423px;
+  width: 423px;
+  min-width: 423px;
   height: 100%;
 
   display: flex;
@@ -119,7 +119,7 @@
   justify-content: center;
 
   border-radius: 50%;
-  background-color: #efefef;
+  background-color: $color-input-third;
 
   font-size: 12px;
   font-weight: 600;
@@ -140,27 +140,83 @@
 
 .commentText {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
 
-  font-size: 14px;
+  font-size: $font-size-14;
   line-height: 1.4;
+}
+.commentMessage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
 
   strong {
+    flex-shrink: 0;
     font-weight: 600;
+  }
+}
+
+.commentLikeButton {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 2px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+
+  img {
+    display: block;
+    width: 12px;
+    height: 12px;
   }
 }
 
 .commentMeta {
   display: flex;
+  align-items: center;
+  justify-content: flex-start;
   gap: 12px;
 
   margin-top: 8px;
 
-  font-size: 12px;
+  font-size: $font-size-10;
+  font-weight: 600;
   color: #8e8e8e;
 }
+.commentTime {
+  font-weight: 400;
+}
 
+.commentLike {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    img {
+      display: block;
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
 .postActions {
   display: flex;
   gap: 16px;
@@ -177,9 +233,6 @@
     cursor: pointer;
   }
 }
-// .ichLogo {
-//   flex-shrink: 0;
-// }
 
 .likes {
   padding: 4px 16px;
@@ -187,22 +240,15 @@
   font-size: 14px;
 }
 
-// .comments {
-//   width: 20px;
-//   height: 20px;
-// }
-/* DATE */
-
 .postDate {
   padding: 4px 16px 12px;
 
-  font-size: 12px;
+  font-size: $font-size-12;
   color: #8e8e8e;
 }
 
-/* ADD COMMENT */
-
 .addComment {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -212,23 +258,69 @@
 
   border-top: 1px solid #dbdbdb;
 
-  font-size: 14px;
+  font-size: $font-size-14;
   color: #8e8e8e;
 
-  button {
+  .emojiButton {
+    flex-shrink: 0;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+    color: #8e8e8e;
+
+    font-size: $font-size-18;
+    cursor: pointer;
+  }
+
+  .emojiPicker {
+    position: absolute;
+    bottom: 50px;
+    left: 10px;
+    z-index: 20;
+
+    :global(.EmojiPickerReact) {
+      width: 260px !important;
+      height: 280px !important;
+
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font: inherit;
+    color: #262626;
+
+    &::placeholder {
+      color: #8e8e8e;
+    }
+  }
+
+  button[type='submit'] {
+    flex-shrink: 0;
     margin-left: auto;
 
     border: none;
     background: transparent;
-
-    color: #0095f6;
+    color: $color-primary;
     font-weight: 600;
-
     cursor: pointer;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
   }
 }
-
-/* ICH LOGO */
 
 .logoRing {
   margin-right: 11px;
@@ -309,20 +401,36 @@
     filter: blur(3px);
   }
 }
-/* RESPONSIVE */
 
-@media (max-width: 768px) {
-  .modal {
-    width: 95vw;
-    height: 85vh;
+@media (min-width: 601px) and (max-width: 1263px) {
+  .overlay {
+    padding: 20px;
   }
 
-  // .postImage {
-  //   width: 50%;
-  // }
+  .modal {
+    width: 100%;
+    max-width: 1000px;
+    height: min(85vh, 722px);
+  }
+
+  .postImage {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .postImage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
 
   .postInfo {
-    width: 50%;
+    flex: 0 0 40%;
+    width: 40%;
+    min-width: 0;
   }
 
   .postCaption,
@@ -331,26 +439,91 @@
   }
 }
 @media (max-width: 600px) {
+  .overlay {
+    padding: 12px;
+    align-items: center;
+  }
+
+  .closeButton {
+    top: 8px;
+    right: 12px;
+    font-size: 32px;
+  }
+
   .modal {
-    width: 95vw;
-    height: auto;
-    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 480px;
+    height: 90dvh;
+    max-height: 90dvh;
+    overflow: hidden;
   }
 
   .postImage {
+    flex: 0 0 auto;
     width: 100%;
     height: auto;
-    max-height: 90vh;
+    max-height: 40%;
+    min-height: 0;
   }
 
   .postImage img {
+    display: block;
     width: 100%;
     height: auto;
-    max-height: 90vh;
+    max-height: 100%;
     object-fit: contain;
   }
 
   .postInfo {
-    display: none;
+    display: flex;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+  }
+
+  .postHeader {
+    flex-shrink: 0;
+    height: 52px;
+  }
+
+  .postCaption {
+    flex-shrink: 0;
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .comments {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 12px;
+  }
+
+  .comment {
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .postActions {
+    flex-shrink: 0;
+    padding: 10px 12px 4px;
+  }
+
+  .likes,
+  .postDate {
+    flex-shrink: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .addComment {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 12px;
+    gap: 8px;
   }
 }

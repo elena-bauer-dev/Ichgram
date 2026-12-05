@@ -167,7 +167,7 @@ export const getFollowers = async (
     const follows = await Follow.find({
       following: userId,
     })
-      .populate('follower', 'username fullname')
+      .populate('follower', 'username fullName')
       .sort({ createdAt: -1 });
 
     res.status(200).json({
@@ -214,7 +214,7 @@ export const getFollowing = async (
     const follows = await Follow.find({
       follower: userId,
     })
-      .populate('following', 'username fullname')
+      .populate('following', 'username fullName')
       .sort({ createdAt: -1 });
 
     res.status(200).json({

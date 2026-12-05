@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import styles from './Login.module.scss';
 import Phone from '../../assets/images/photos/phone.png';
 import ICHGRAM from '../../assets/icons/decorative/ICHGRAM.png';
-import Button from '../../Button/Button';
+import Button from '../../components/UIcomponents/Button/Button';
 
 export default function Login() {
   const navigate = useNavigate();

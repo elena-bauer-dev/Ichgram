@@ -1,7 +1,7 @@
 import styles from './ResetPassword.module.scss';
 import ICHGRAM from '../../assets/icons/decorative/ICHGRAM.png';
 import TROUBLE from '../../assets/icons/decorative/Trouble.svg';
-import Button from '../../Button/Button';
+import Button from '../../components/UIcomponents/Button/Button';
 import { Link } from 'react-router-dom';
 
 export default function ResetPassword() {

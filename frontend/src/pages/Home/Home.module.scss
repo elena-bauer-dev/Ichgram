@@ -2,7 +2,6 @@
 
 .home {
   width: 100%;
-  // max-width: 850px;
   min-width: 0;
 }
 
@@ -38,4 +37,33 @@
   margin-top: 6px;
   font-size: $font-size-14;
   color: $color-text-secondary;
+}
+
+@media (max-width: 767px) {
+  .postsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 24px;
+
+    padding: 24px 16px 0;
+  }
+
+  .allUpdates {
+    margin-top: 32px;
+    padding: 0 16px;
+  }
+
+  .checkIcon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .updatesTitle {
+    font-size: $font-size-16;
+    text-align: center;
+  }
+
+  .updatesDescription {
+    text-align: center;
+  }
 }

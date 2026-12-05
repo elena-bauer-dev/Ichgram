@@ -14,18 +14,22 @@ export default function ProfileInfo({ bio, website }: ProfileInfoProps) {
     <div className={styles.profileInfo}>
       <div className={styles.bio}>
         {visibleBio.map((line, index) => (
-          <p key={index}>{line}</p>
+          <p key={index}>
+            {line}
+            {index === 1 && bio.length > 2 && (
+              <>
+                {' '}
+                <button
+                  type="button"
+                  className={styles.moreButton}
+                  onClick={() => setIsExpanded((prev) => !prev)}
+                >
+                  {isExpanded ? 'less' : '... more'}
+                </button>
+              </>
+            )}
+          </p>
         ))}
-
-        {bio.length > 2 && (
-          <button
-            type="button"
-            className={styles.moreButton}
-            onClick={() => setIsExpanded((prev) => !prev)}
-          >
-            {isExpanded ? 'less' : '... more'}
-          </button>
-        )}
       </div>
 
       <a

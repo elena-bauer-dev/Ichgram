@@ -1,15 +1,15 @@
 import styles from './Home.module.scss';
+import { useRef, useState } from 'react';
+import type { Post, Comment } from '../../types/post';
 
-// import { useState } from 'react';
-
-import PostCard from '../../components/PostCard/PostCard';
+import PostCard from '../../components/layersComponents/PostCard/PostCard';
 import CheckIcon from '../../components/AllUpdates/CheckIcon';
 // import NotificationPanel from './NotificationPanel/NotificationPanel';
 
 import PostImage from '../../assets/images/posts/autumn-trees.jpg';
 import Avatar from '../../assets/images/avatars/sasha.jpg';
 
-const posts = [
+const initialPosts: Post[] = [
   {
     id: 1,
     username: 'sasha',
@@ -17,8 +17,19 @@ const posts = [
     postTime: '2 week',
     image: PostImage,
     likes: 101824,
+    isLiked: false,
     caption: "it's golden, Ponyboy!",
-    comments: 732,
+    comments: [
+      {
+        id: 1,
+        username: 'sasha',
+        avatar: Avatar,
+        text: 'heyyyyy!',
+        time: '2 days',
+        likes: 0,
+        isLiked: false,
+      },
+    ],
   },
   {
     id: 2,
@@ -27,8 +38,9 @@ const posts = [
     postTime: '2 week',
     image: PostImage,
     likes: 101824,
+    isLiked: false,
     caption: "it's golden, Ponyboy!",
-    comments: 732,
+    comments: [],
   },
   {
     id: 3,
@@ -37,8 +49,9 @@ const posts = [
     postTime: '2 week',
     image: PostImage,
     likes: 101824,
+    isLiked: false,
     caption: "it's golden, Ponyboy!",
-    comments: 732,
+    comments: [],
   },
   {
     id: 4,
@@ -47,28 +60,55 @@ const posts = [
     postTime: '2 week',
     image: PostImage,
     likes: 101824,
+    isLiked: false,
     caption: "it's golden, Ponyboy!",
-    comments: 732,
+    comments: [],
   },
 ];
 
 export default function Home() {
-  // const [isSearchOpen, setIsSearchOpen] = useState(false);
-  // const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const [activeCommentsPostId, setActiveCommentsPostId] = useState<
+    number | null
+  >(null);
+  const nextCommentId = useRef(2);
 
-  // const closeNotifications = () => {
-  //   setIsNotificationsOpen(false);
-  // };
+  const handleLike = (postId: number) => {
+    setPosts((prevPosts) =>
+      prevPosts.map((post) =>
+        post.id === postId
+          ? {
+              ...post,
+              isLiked: !post.isLiked,
+              likes: post.isLiked ? post.likes - 1 : post.likes + 1,
+            }
+          : post,
+      ),
+    );
+  };
 
-  // const handleSearchClick = () => {
-  //   setIsSearchOpen((prev) => !prev);
-  //   setIsNotificationsOpen(false);
-  // };
+  const handleAddComment = (postId: number, text: string) => {
+    const newComment: Comment = {
+      id: nextCommentId.current++,
+      username: 'ichgram',
+      avatar: Avatar,
+      text,
+      time: 'just now',
+      likes: 0,
+      isLiked: false,
+    };
 
-  // const handleNotificationClick = () => {
-  //   setIsNotificationsOpen((prev) => !prev);
-  //   setIsSearchOpen(false);
-  // };
+    setPosts((prevPosts) =>
+      prevPosts.map((post) =>
+        post.id === postId
+          ? {
+              ...post,
+              comments: [...post.comments, newComment],
+            }
+          : post,
+      ),
+    );
+  };
 
   return (
     <main className={styles.home}>
@@ -81,8 +121,17 @@ export default function Home() {
             postTime={post.postTime}
             image={post.image}
             likes={post.likes}
+            isLiked={post.isLiked}
             caption={post.caption}
             comments={post.comments}
+            isCommentsOpen={activeCommentsPostId === post.id}
+            onLike={() => handleLike(post.id)}
+            onComment={() =>
+              setActiveCommentsPostId((prev) =>
+                prev === post.id ? null : post.id,
+              )
+            }
+            onAddComment={(text) => handleAddComment(post.id, text)}
           />
         ))}
       </div>

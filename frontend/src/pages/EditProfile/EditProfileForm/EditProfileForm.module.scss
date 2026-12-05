@@ -15,8 +15,8 @@
 }
 
 .formLabel {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: $font-size-16;
+  font-weight: 700;
   color: $color-text;
 }
 
@@ -25,11 +25,12 @@
 .aboutTextarea {
   width: 100%;
   border: 1px solid $color-border;
-  border-radius: 8px;
+  border-radius: 12px;
   background-color: #fff;
   color: $color-text;
   font-family: inherit;
-  font-size: 12px;
+  font-size: $font-size-14;
+  font-weight: 400;
   outline: none;
 
   &:focus {
@@ -42,7 +43,10 @@
   height: 36px;
   padding: 0 10px;
 }
-
+.websiteInput {
+  font-weight: 600;
+  color: $color-link-dark;
+}
 .aboutTextarea {
   min-height: 70px;
   padding: 8px 10px 20px;
@@ -54,22 +58,72 @@
   position: absolute;
   right: 10px;
   bottom: 7px;
-  font-size: 10px;
+  font-size: $font-size-10;
   color: $color-text-secondary;
 }
 
 .saveButton {
-  width: 180px;
-  height: 36px;
+  width: 268px;
+  height: 32px;
   margin-top: 16px;
   border-radius: 6px;
   background-color: $color-primary;
   color: #fff;
-  font-size: 12px;
+  font-size: $font-size-14;
   font-weight: 600;
   cursor: pointer;
 
   &:hover {
     opacity: 0.9;
+  }
+}
+
+.textareaFooter {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 10px;
+
+  span {
+    font-size: $font-size-12;
+    font-weight: 400;
+    color: $color-text-secondary;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1263px) {
+  .editProfileForm {
+    gap: 16px;
+  }
+
+  .saveButton {
+    width: 240px;
+  }
+}
+
+@media (max-width: 767px) {
+  .editProfileForm {
+    gap: 18px;
+  }
+
+  .formLabel {
+    font-size: 14px;
+  }
+
+  .usernameInput,
+  .websiteInput {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .aboutTextarea {
+    min-height: 100px;
+    font-size: 14px;
+  }
+
+  .saveButton {
+    width: 100%;
+    max-width: 268px;
+    height: 40px;
+    margin-top: 8px;
   }
 }

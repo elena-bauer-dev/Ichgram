@@ -42,6 +42,8 @@ const userSchema = new Schema<IUser>(
       select: false,
     },
     bio: {type: String, default: '', maxlength: 150},
+    avatar: {type: String, default: ''},
+    website: {type: String, default: '', trim: true},
   },
   {
     timestamps: true,

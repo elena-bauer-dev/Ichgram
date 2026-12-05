@@ -7,9 +7,12 @@
 }
 
 .sidebar {
+  position: sticky;
+  top: 0;
   width: 245px;
   min-height: 100vh;
   flex-shrink: 0;
+  align-self: flex-start;
   border-right: 1px solid $color-border;
 }
 
@@ -33,4 +36,36 @@
   left: 641px;
   z-index: 1000;
   background: rgba(0, 0, 0, 0.65);
+}
+
+@media (min-width: 768px) and (max-width: 1263px) {
+  .sidebar {
+    width: 72px;
+    min-width: 72px;
+    flex-basis: 72px;
+  }
+
+  .notificationOverlay {
+    left: 72px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wrapper {
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  .sidebar {
+    position: static;
+    width: 0;
+    min-width: 0;
+    min-height: 0;
+    flex: 0 0 0;
+    border: none;
+  }
+
+  .notificationOverlay {
+    left: 0;
+  }
 }

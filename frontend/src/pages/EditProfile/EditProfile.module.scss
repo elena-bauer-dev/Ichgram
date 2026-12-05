@@ -22,7 +22,7 @@
   min-height: 77px;
   padding: 12px 14px;
   border-radius: 12px;
-  background-color: $color-input;
+  background-color: $color-input-third;
 }
 
 .profileCardInfo {
@@ -34,13 +34,14 @@
 }
 
 .profileCardUsername {
-  font-size: 14px;
+  font-size: $font-size-14;
   font-weight: 600;
   color: $color-text;
 }
 
 .profileCardBio {
-  font-size: 14px;
+  font-size: $font-size-14;
+  font-weight: 400;
   line-height: 1.4;
   color: $color-text-secondary;
 }
@@ -60,5 +61,27 @@
 
   &:hover {
     opacity: 0.9;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1263px) {
+  .editProfile {
+    padding: 40px 24px;
+  }
+
+  .editProfileContent {
+    max-width: 580px;
+  }
+}
+
+@media (max-width: 767px) {
+  .editProfile {
+    padding: 24px 16px 80px;
+  }
+
+  .editProfileContent {
+    width: 100%;
+    max-width: 100%;
+    gap: 18px;
   }
 }

@@ -9,9 +9,17 @@ import type { ProfileData } from '../profileData';
 
 type ProfileHeaderProps = {
   profile: ProfileData;
+  isFollowing: boolean;
+  onToggleFollow: () => void;
+  onMessage: () => void;
 };
 
-export default function ProfileHeader({ profile }: ProfileHeaderProps) {
+export default function ProfileHeader({
+  profile,
+  isFollowing,
+  onToggleFollow,
+  onMessage,
+}: ProfileHeaderProps) {
   return (
     <section className={styles.profileHeader}>
       <div className={styles.avatarSection}>
@@ -24,7 +32,11 @@ export default function ProfileHeader({ profile }: ProfileHeaderProps) {
       <div className={styles.profileDetails}>
         <div className={styles.profileTop}>
           <h2 className={styles.username}>{profile.username}</h2>
-          <ProfileActions />
+          <ProfileActions
+            isFollowing={isFollowing}
+            onToggleFollow={onToggleFollow}
+            onMessage={onMessage}
+          />
         </div>
 
         <ProfileStatus

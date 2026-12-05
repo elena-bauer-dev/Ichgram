@@ -68,3 +68,30 @@
   color: $color-text-secondary;
   line-height: 1.3;
 }
+
+@media (min-width: 768px) and (max-width: 1263px) {
+  .chatList {
+    width: 240px;
+    min-width: 220px;
+  }
+
+  .title {
+    padding-left: 16px;
+    padding-right: 16px;
+    font-size: $font-size-16;
+  }
+
+  .item {
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .preview {
+    font-size: $font-size-11;
+  }
+}

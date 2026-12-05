@@ -18,3 +18,19 @@
   font-size: $font-size-12;
   color: $color-text-secondary;
 }
+
+@media (max-width: 767px) {
+  .footer {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .footerNavigation {
+    gap: 12px 20px;
+  }
+
+  .copyright {
+    margin-bottom: 24px;
+  }
+}

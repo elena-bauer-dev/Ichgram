@@ -27,11 +27,84 @@
 }
 
 .username {
-  font-size: 24px;
+  font-size: $font-size-24;
   font-weight: 400;
   color: $color-text;
 }
 
 .profileDetails > :global(*) + * {
   margin-top: 32px;
+}
+
+@media (min-width: 768px) and (max-width: 1263px) {
+  .profileHeader {
+    max-width: 760px;
+    gap: 48px;
+    padding: 0 24px;
+  }
+
+  .profileTop {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .username {
+    font-size: 22px;
+  }
+
+  .profileDetails > :global(*) + * {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .profileHeader {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 22px;
+    padding: 0 16px;
+  }
+
+  .avatarSection {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .profileDetails {
+    display: contents;
+  }
+
+  .profileTop {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .username {
+    font-size: 17px;
+  }
+
+  .profileStatus {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .profileInfo {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .profileDetails > :global(*) + * {
+    margin-top: 0;
+  }
 }
