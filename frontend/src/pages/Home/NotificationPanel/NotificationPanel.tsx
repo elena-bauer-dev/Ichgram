@@ -1,53 +1,26 @@
 import styles from './NotificationPanel.module.scss';
+import { useEffect } from 'react';
+
+import { useAppDispatch, useAppSelector } from '../../../app/hooks';
+import { fetchNotifications } from '../../../features/notifications/notificationsSlice';
 
 import NotificationItem from '../NotificationItem/NotificationItem';
-
-import sashaAvatar from '../../../assets/images/avatars/sasha.jpg';
-import autumnImage from '../../../assets/images/posts/autumn-trees.jpg';
-import followIcon from '../../../assets/icons/interface/user-plus.svg';
 
 type NotificationPanelProps = {
   onClose: () => void;
 };
 
-type Notification = {
-  id: number;
-  type: 'like' | 'comment' | 'follow';
-  avatar: string;
-  username: string;
-  time: string;
-  thumbnail?: string;
-  icon?: string;
-};
-
-const notifications: Notification[] = [
-  {
-    id: 1,
-    type: 'like',
-    avatar: sashaAvatar,
-    username: 'sasha',
-    time: '2 days',
-    thumbnail: autumnImage,
-  },
-  {
-    id: 2,
-    type: 'comment',
-    avatar: sashaAvatar,
-    username: 'sasha',
-    time: '2 weeks',
-    thumbnail: autumnImage,
-  },
-  {
-    id: 3,
-    type: 'follow',
-    avatar: sashaAvatar,
-    icon: followIcon,
-    username: 'sasha',
-    time: '2 days',
-  },
-];
-
 export default function NotificationPanel({ onClose }: NotificationPanelProps) {
+  const dispatch = useAppDispatch();
+
+  const { notifications, loading, error } = useAppSelector(
+    (state) => state.notifications,
+  );
+
+  useEffect(() => {
+    dispatch(fetchNotifications({ page: 1, limit: 20 }));
+  }, [dispatch]);
+
   return (
     <section className={styles.panel}>
       <div className={styles.header}>
@@ -64,12 +37,20 @@ export default function NotificationPanel({ onClose }: NotificationPanelProps) {
       </div>
 
       <div className={styles.content}>
-        {notifications.map((notification) => (
-          <NotificationItem
-            key={notification.id}
-            notification={notification}
-          />
-        ))}
+        {loading ? (
+          <p>Loading notifications...</p>
+        ) : error ? (
+          <p>{error}</p>
+        ) : notifications.length === 0 ? (
+          <p>No notifications yet.</p>
+        ) : (
+          notifications.map((notification) => (
+            <NotificationItem
+              key={notification._id}
+              notification={notification}
+            />
+          ))
+        )}
       </div>
     </section>
   );

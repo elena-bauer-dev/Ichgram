@@ -1,3 +1,4 @@
+import { API_URL } from '../../config/api';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import type { RootState } from '../../app/store';
 
@@ -30,7 +31,7 @@ export const fetchFollowing = createAsyncThunk<
     }
 
     const response = await fetch(
-      `http://localhost:5000/api/follows/${user._id}/following`,
+      `${API_URL}/api/follows/${user._id}/following`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -63,15 +64,12 @@ export const toggleFollow = createAsyncThunk<
       return rejectWithValue('Authentication required');
     }
 
-    const response = await fetch(
-      `http://localhost:5000/api/follows/${userId}`,
-      {
-        method: isFollowing ? 'DELETE' : 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+    const response = await fetch(`${API_URL}/api/follows/${userId}`, {
+      method: isFollowing ? 'DELETE' : 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
       },
-    );
+    });
 
     const data: FollowResponse = await response.json();
 

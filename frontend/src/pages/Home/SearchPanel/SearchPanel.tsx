@@ -47,39 +47,47 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
   };
 
   return (
-    <aside className={styles.searchPanel}>
-      <header className={styles.header}>
-        <h2>Search</h2>
+    <div
+      className={styles.overlay}
+      onClick={onClose}
+    >
+      <aside
+        className={styles.searchPanel}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <header className={styles.header}>
+          <h2>Search</h2>
 
-        <button
-          type="button"
-          className={styles.closeButton}
-          onClick={onClose}
-          aria-label="Close search"
-        >
-          ×
-        </button>
-      </header>
+          <button
+            type="button"
+            className={styles.closeButton}
+            onClick={onClose}
+            aria-label="Close search"
+          >
+            ×
+          </button>
+        </header>
 
-      <div className={styles.searchContent}>
-        <SearchInput
-          value={searchValue}
-          onChange={setSearchValue}
-        />
-
-        {searchValue.trim() ? (
-          <SearchResults
-            results={filteredUsers}
-            onSelect={handleSelectSearch}
+        <div className={styles.searchContent}>
+          <SearchInput
+            value={searchValue}
+            onChange={setSearchValue}
           />
-        ) : (
-          <RecentSearches
-            searches={recentSearches}
-            onSelect={handleSelectSearch}
-            onClear={handleClearSearches}
-          />
-        )}
-      </div>
-    </aside>
+
+          {searchValue.trim() ? (
+            <SearchResults
+              results={filteredUsers}
+              onSelect={handleSelectSearch}
+            />
+          ) : (
+            <RecentSearches
+              searches={recentSearches}
+              onSelect={handleSelectSearch}
+              onClear={handleClearSearches}
+            />
+          )}
+        </div>
+      </aside>
+    </div>
   );
 }

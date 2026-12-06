@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import styles from './CreatePostModal.module.scss';
 import upload from '../../assets/icons/navigation/uploadIcon.svg';
+import EmojiPicker, { type EmojiClickData } from 'emoji-picker-react';
 
 type CreatePostModalProps = {
   onClose: () => void;
@@ -10,6 +11,7 @@ type CreatePostModalProps = {
 export default function CreatePostModal({ onClose }: CreatePostModalProps) {
   const [image, setImage] = useState<string | null>(null);
   const [caption, setCaption] = useState('');
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
   const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -17,6 +19,11 @@ export default function CreatePostModal({ onClose }: CreatePostModalProps) {
     if (file) {
       setImage(URL.createObjectURL(file));
     }
+  };
+
+  const handleEmojiClick = (emojiData: EmojiClickData) => {
+    setCaption((prev) => prev + emojiData.emoji);
+    setShowEmojiPicker(false);
   };
 
   return (
@@ -35,9 +42,7 @@ export default function CreatePostModal({ onClose }: CreatePostModalProps) {
             className={styles.closeButton}
             onClick={onClose}
             aria-label="Close modal"
-          >
-            
-          </button>
+          ></button>
 
           <button
             type="button"
@@ -89,17 +94,31 @@ export default function CreatePostModal({ onClose }: CreatePostModalProps) {
             />
 
             <div className={styles.captionFooter}>
-              <span>☺</span>
+              <div className={styles.emojiContainer}>
+                <button
+                  type="button"
+                  className={styles.emojiButton}
+                  onClick={() => setShowEmojiPicker((prev) => !prev)}
+                  aria-label="Open emoji picker"
+                >
+                  ☺
+                </button>
+
+                {showEmojiPicker && (
+                  <div className={styles.emojiPicker}>
+                    <EmojiPicker
+                      onEmojiClick={handleEmojiClick}
+                      width="100%"
+                      height={260}
+                      previewConfig={{ showPreview: false }}
+                      skinTonesDisabled
+                    />
+                  </div>
+                )}
+              </div>
+
               <span>{caption.length}/2,200</span>
             </div>
-
-            {/* <button
-              type="button"
-              className={styles.shareButton}
-              disabled={!image}
-            >
-              Share
-            </button> */}
           </div>
         </div>
       </div>

@@ -161,6 +161,37 @@
   }
 }
 
+.emojiContainer {
+  position: relative;
+}
+
+.emojiButton {
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  color: $color-text-secondary;
+  font-size: 20px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.emojiPicker {
+  position: absolute;
+  bottom: 32px;
+  left: 0;
+  z-index: 2100;
+
+  width: 260px;
+  max-width: calc(100vw - 40px);
+  height: 260px;
+
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
 .shareButton {
   margin-top: auto;
 

@@ -5,8 +5,20 @@ let io: Server;
 
 export const initSocket = (server: HttpServer): void => {
   io = new Server(server, {
-    cors: { origin: process.env.CLIENT_URL?.replace(/\/$/, '') },
+    cors: {
+      origin: process.env.CLIENT_URL?.replace(/\/$/, ''),
+    },
   });
+
+  // Диагностика ошибок подключения Socket.IO
+  io.engine.on('connection_error', (error) => {
+    console.error('Socket.IO connection error:', {
+      code: error.code,
+      message: error.message,
+      context: error.context,
+    });
+  });
+
   io.use((socket, next) => {
     try {
       const token =

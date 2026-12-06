@@ -1,3 +1,4 @@
+import { API_URL } from '../../config/api';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import type { RootState } from '../../app/store';
 import type { ApiPost } from '../../types/post';
@@ -33,7 +34,7 @@ export const fetchFeed = createAsyncThunk<
       return rejectWithValue('Authentication required');
     }
 
-    const response = await fetch('http://localhost:5000/api/posts', {
+    const response = await fetch(`${API_URL}/api/posts`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

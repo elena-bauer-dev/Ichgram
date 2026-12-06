@@ -1,3 +1,4 @@
+import { API_URL as BASE_API_URL } from '../../config/api';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import type { RootState } from '../../app/store';
 import type {
@@ -6,7 +7,7 @@ import type {
   MessagesPagination,
 } from '../../types/message';
 
-const API_URL = 'http://localhost:5000/api/messages';
+const API_URL = `${BASE_API_URL}/api/messages`;
 
 interface MessagesState {
   conversations: Conversation[];

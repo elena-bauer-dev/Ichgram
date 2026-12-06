@@ -1,7 +1,7 @@
-
+import { API_URL as BASE_API_URL } from '../../config/api';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = `${BASE_API_URL}/api/notifications`;
 
 export type NotificationType = 'like' | 'comment' | 'follow' | 'reply';
 
@@ -14,7 +14,10 @@ export interface NotificationUser {
 
 export interface NotificationPost {
   _id: string;
-  media: string[];
+  media: {
+    url: string;
+    type: 'image' | 'video';
+  }[];
   caption?: string;
 }
 
@@ -73,10 +76,9 @@ export const fetchNotifications = createAsyncThunk(
     { rejectWithValue },
   ) => {
     try {
-      const response = await fetch(
-        `${API_URL}/api/notifications?page=${page}&limit=${limit}`,
-        { headers: getHeaders() },
-      );
+      const response = await fetch(`${API_URL}?page=${page}&limit=${limit}`, {
+        headers: getHeaders(),
+      });
 
       const data = await response.json();
 
@@ -100,10 +102,9 @@ export const fetchUnreadCount = createAsyncThunk(
   'notifications/fetchUnreadCount',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await fetch(
-        `${API_URL}/api/notifications/unread-count`,
-        { headers: getHeaders() },
-      );
+      const response = await fetch(`${API_URL}/unread-count`, {
+        headers: getHeaders(),
+      });
 
       const data = await response.json();
 
@@ -123,18 +124,17 @@ export const markNotificationAsRead = createAsyncThunk(
   'notifications/markAsRead',
   async (notificationId: string, { rejectWithValue }) => {
     try {
-      const response = await fetch(
-        `${API_URL}/api/notifications/${notificationId}/read`,
-        {
-          method: 'PATCH',
-          headers: getHeaders(),
-        },
-      );
+      const response = await fetch(`${API_URL}/${notificationId}/read`, {
+        method: 'PATCH',
+        headers: getHeaders(),
+      });
 
       const data = await response.json();
 
       if (!response.ok) {
-        return rejectWithValue(data.message || 'Failed to mark notification as read');
+        return rejectWithValue(
+          data.message || 'Failed to mark notification as read',
+        );
       }
 
       return data.notification as Notification;
@@ -149,7 +149,7 @@ export const markAllNotificationsAsRead = createAsyncThunk(
   'notifications/markAllAsRead',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await fetch(`${API_URL}/api/notifications/read-all`, {
+      const response = await fetch(`${API_URL}/read-all`, {
         method: 'PATCH',
         headers: getHeaders(),
       });
@@ -172,13 +172,10 @@ export const deleteNotification = createAsyncThunk(
   'notifications/deleteNotification',
   async (notificationId: string, { rejectWithValue }) => {
     try {
-      const response = await fetch(
-        `${API_URL}/api/notifications/${notificationId}`,
-        {
-          method: 'DELETE',
-          headers: getHeaders(),
-        },
-      );
+      const response = await fetch(`${API_URL}/${notificationId}`, {
+        method: 'DELETE',
+        headers: getHeaders(),
+      });
 
       const data = await response.json();
 
@@ -203,6 +200,21 @@ const notificationsSlice = createSlice({
       state.unreadCount = 0;
       state.error = null;
     },
+
+    addIncomingNotification: (state, action: { payload: Notification }) => {
+      const exists = state.notifications.some(
+        (item) => item._id === action.payload._id,
+      );
+
+      if (exists) return;
+
+      state.notifications.unshift(action.payload);
+      state.unreadCount += 1;
+
+      if (state.pagination) {
+        state.pagination.total += 1;
+      }
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -221,7 +233,8 @@ const notificationsSlice = createSlice({
       })
       .addCase(fetchNotifications.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload as string || 'Failed to fetch notifications';
+        state.error =
+          (action.payload as string) || 'Failed to fetch notifications';
       })
       .addCase(fetchUnreadCount.fulfilled, (state, action) => {
         state.unreadCount = action.payload;
@@ -258,6 +271,7 @@ const notificationsSlice = createSlice({
   },
 });
 
-export const { clearNotifications } = notificationsSlice.actions;
+export const { clearNotifications, addIncomingNotification } =
+  notificationsSlice.actions;
 
 export default notificationsSlice.reducer;

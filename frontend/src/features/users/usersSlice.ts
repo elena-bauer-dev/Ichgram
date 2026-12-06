@@ -1,7 +1,8 @@
+import { API_URL as BASE_API_URL } from '../../config/api';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import type { RootState } from '../../app/store';
 
-const API_URL = 'http://localhost:5000/api/users';
+const API_URL = `${BASE_API_URL}/api/users`;
 
 interface UserProfile {
   _id: string;

@@ -1,3 +1,4 @@
+import { API_URL } from '../../config/api';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import type { RootState } from '../../app/store';
 
@@ -45,7 +46,7 @@ export const loginUser = createAsyncThunk<
   { rejectValue: string }
 >('auth/login', async ({ identifier, password }, { rejectWithValue }) => {
   try {
-    const response = await fetch('http://localhost:5000/api/auth/login', {
+    const response = await fetch(`${API_URL}/api/auth/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -76,7 +77,7 @@ export const registerUser = createAsyncThunk<
   { rejectValue: string }
 >('auth/register', async (credentials, { rejectWithValue }) => {
   try {
-    const response = await fetch('http://localhost:5000/api/auth/register', {
+    const response = await fetch(`${API_URL}/api/auth/register`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -110,7 +111,7 @@ export const fetchCurrentUser = createAsyncThunk<
       return rejectWithValue('No authentication token');
     }
 
-    const response = await fetch('http://localhost:5000/api/auth/me', {
+    const response = await fetch(`${API_URL}/api/auth/me`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

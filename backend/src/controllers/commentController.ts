@@ -55,6 +55,7 @@ export const createComment = async (
       return;
     }
 
+    let parent: typeof Comment.prototype | null = null;
     if (parentComment !== undefined && parentComment !== null) {
       if (
         typeof parentComment !== 'string' ||
@@ -66,7 +67,7 @@ export const createComment = async (
         return;
       }
 
-      const parent = await Comment.findOne({
+      parent = await Comment.findOne({
         _id: parentComment,
         post: postId,
       });
@@ -86,9 +87,9 @@ export const createComment = async (
       parentComment: parentComment ?? null,
     });
     await notify({
-      recipient: post.author.toString(),
+      recipient: parent ? parent.author.toString() : post.author.toString(),
       sender: req.userId,
-      type: 'comment',
+      type: parent ? 'reply' : 'comment',
       post: postId,
       comment: comment._id.toString(),
     });

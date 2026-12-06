@@ -1,4 +1,5 @@
 @use '../../../styles/variables' as *;
+@use 'sass:color';
 
 .profileActions {
   display: flex;
@@ -20,10 +21,9 @@
   transition: background-color 0.2s ease;
 
   &:hover {
-    background-color: darken($color-primary, 10%);
+    background-color: color.adjust($color-primary, $lightness: -10%);
   }
 }
-
 .messageButton {
   padding: 8px 66.4px;
   font-weight: 600;
@@ -35,7 +35,7 @@
   border-radius: 8px;
 
   &:hover {
-    background-color: darken($color-input, 10%);
+    background-color: color.adjust($color-primary, $lightness: -10%);
   }
 }
 

@@ -1,4 +1,5 @@
 @use '../../../styles/variables' as *;
+@use 'sass:color';
 
 .chatWindow {
   display: flex;
@@ -93,7 +94,7 @@
   transition: background-color 0.2s ease;
 
   &:hover {
-    background-color: darken($color-input, 5%);
+    background-color: color.adjust($color-input, $lightness: -5%);
   }
 }
 

@@ -1,5 +1,9 @@
 import { useEffect } from 'react';
-import { useAppSelector } from '../app/hooks';
+import { useAppDispatch, useAppSelector } from '../app/hooks';
+import {
+  addIncomingNotification,
+  type Notification,
+} from '../features/notifications/notificationsSlice';
 import { socket } from '../socket';
 
 interface SocketInitializerProps {
@@ -9,6 +13,7 @@ interface SocketInitializerProps {
 export default function SocketInitializer({
   children,
 }: SocketInitializerProps) {
+  const dispatch = useAppDispatch();
   const { user, token } = useAppSelector((state) => state.auth);
 
   useEffect(() => {
@@ -17,12 +22,18 @@ export default function SocketInitializer({
       return;
     }
 
+    const handleNewNotification = (notification: Notification) => {
+      dispatch(addIncomingNotification(notification));
+    };
+
+    socket.on('newNotification', handleNewNotification);
     socket.connect();
 
     return () => {
+      socket.off('newNotification', handleNewNotification);
       socket.disconnect();
     };
-  }, [user, token]);
+  }, [user, token, dispatch]);
 
   return <>{children}</>;
 }
