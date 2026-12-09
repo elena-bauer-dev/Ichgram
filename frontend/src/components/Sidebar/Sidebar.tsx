@@ -23,6 +23,7 @@ type SidebarProps = {
   onNotificationClick: () => void;
   onCreateClick: () => void;
   onLogoutClick: () => void;
+  onNavigate: () => void;
 };
 
 export default function Sidebar({
@@ -31,6 +32,7 @@ export default function Sidebar({
   onNotificationClick,
   onCreateClick,
   onLogoutClick,
+  onNavigate,
 }: SidebarProps) {
   const user = useAppSelector((state) => state.auth.user);
 
@@ -68,6 +70,7 @@ export default function Sidebar({
               to="/"
               end
               className={pageClass}
+              onClick={onNavigate}
             >
               {renderContent(pageLinks[0].icon, pageLinks[0].label)}
             </NavLink>
@@ -91,6 +94,7 @@ export default function Sidebar({
               <NavLink
                 to={item.path}
                 className={pageClass}
+                onClick={onNavigate}
               >
                 {renderContent(item.icon, item.label)}
               </NavLink>
@@ -125,6 +129,7 @@ export default function Sidebar({
           className={({ isActive }) =>
             `${styles.profileLink} ${isActive && !openPanel ? styles.active : ''}`
           }
+          onClick={onNavigate}
         >
           <img
             className={styles.profileAvatar}

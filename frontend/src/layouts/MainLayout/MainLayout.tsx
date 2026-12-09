@@ -51,6 +51,7 @@ export default function MainLayout() {
           onNotificationClick={() => togglePanel('notifications')}
           onCreateClick={() => togglePanel('create')}
           onLogoutClick={handleLogout}
+          onNavigate={closePanel}
         />
       </aside>
 

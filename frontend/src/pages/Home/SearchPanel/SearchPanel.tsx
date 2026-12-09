@@ -9,6 +9,7 @@ import SearchResults, {
 } from './SearchResults/SearchResults';
 import { apiFetch } from '../../../config/apiFetch';
 import { getAvatar } from '../../../utils/getAvatar';
+import { useAppSelector } from '../../../app/hooks';
 
 type SearchPanelProps = {
   onClose: () => void;
@@ -17,7 +18,21 @@ type SearchPanelProps = {
 export default function SearchPanel({ onClose }: SearchPanelProps) {
   const navigate = useNavigate();
   const [searchValue, setSearchValue] = useState('');
-  const [recentSearches, setRecentSearches] = useState<string[]>([]);
+
+  const userId = useAppSelector((state) => state.auth.user?._id);
+  const storageKey = `recentSearches_${userId}`;
+
+  const [recentSearches, setRecentSearches] = useState<string[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(storageKey) || '[]');
+    } catch {
+      return [];
+    }
+  });
+  const saveRecent = (list: string[]) => {
+    setRecentSearches(list);
+    localStorage.setItem(storageKey, JSON.stringify(list));
+  };
 
   const [results, setResults] = useState<SearchResult[]>([]);
 
@@ -45,16 +60,14 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
   }, [searchValue]);
 
   const handleSelectSearch = (username: string) => {
-    setRecentSearches((prev) => [
-      username,
-      ...prev.filter((item) => item !== username),
-    ]);
+    saveRecent(
+      [username, ...recentSearches.filter((item) => item !== username)].slice(0, 10), );
     navigate(`/profile/${username.toLowerCase()}`);
     onClose();
   };
 
   const handleClearSearches = () => {
-    setRecentSearches([]);
+    saveRecent([]);
   };
 
   return (
