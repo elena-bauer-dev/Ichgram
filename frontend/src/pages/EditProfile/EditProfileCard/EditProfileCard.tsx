@@ -7,7 +7,7 @@ type EditProfileCardProps = {
   image: string;
   username: string;
   bio: string;
-  onImageChange: (image: string) => void;
+  onImageChange: (file: File) => void;
 };
 
 export default function EditProfileCard({
@@ -23,8 +23,7 @@ export default function EditProfileCard({
 
     if (!file || !file.type.startsWith('image/')) return;
 
-    const imageUrl = URL.createObjectURL(file);
-    onImageChange(imageUrl);
+    onImageChange(file);
   };
 
   return (

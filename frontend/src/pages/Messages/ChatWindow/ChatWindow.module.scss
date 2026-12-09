@@ -208,8 +208,24 @@
   flex-shrink: 0;
   border: none;
   background: transparent;
-  font-size: 20px;
+  color: #262626;
   cursor: pointer;
+}
+
+.sendButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: $color-primary;
+  cursor: pointer;
+
+  &:disabled {
+    color: #c7c7c7;
+    cursor: default;
+  }
 }
 
 .emojiPicker {

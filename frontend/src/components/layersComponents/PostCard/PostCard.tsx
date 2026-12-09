@@ -1,12 +1,11 @@
+import { Link } from 'react-router-dom';
 import styles from './PostCard.module.scss';
 
 // import Like from '../../../assets/icons/navigation/notifications.svg';
 // import Comment from '../../../assets/icons/interface/comments.svg';
 
 import PostActions from '../PostInteractions/PostActions';
-import Comments from '../PostInteractions/Comments';
-
-import type { Comment } from '../../../types/post';
+import { getAvatar } from '../../../utils/getAvatar';
 
 type PostCardProps = {
   username: string;
@@ -16,14 +15,11 @@ type PostCardProps = {
   likes: number;
   isLiked: boolean;
   caption: string;
-  comments: Comment[];
-  commentsCount?: number;
-  isCommentsOpen: boolean;
-  onLike: () => void;
-  onComment: () => void;
-  onAddComment: (text: string) => void;
+  commentsCount: number;
   isFollowing: boolean;
   showFollow?: boolean;
+  onLike: () => void;
+  onOpen: () => void;
   onFollow: () => void;
 };
 
@@ -34,32 +30,37 @@ export default function PostCard({
   image,
   likes,
   isLiked,
-  isFollowing,
   caption,
-  comments,
   commentsCount,
+  isFollowing,
   showFollow = true,
-  isCommentsOpen,
   onLike,
-  onComment,
+  onOpen,
   onFollow,
-  onAddComment,
 }: PostCardProps) {
   return (
     <article className={styles.postCard}>
       <header className={styles.postHeader}>
         <div className={styles.userInfo}>
-          <img
-            className={styles.userAvatar}
-            src={avatar}
-            alt={username}
-          />
+          <Link to={`/profile/${username}`}>
+            <img
+              className={styles.userAvatar}
+              src={getAvatar(avatar)}
+              alt={username}
+            />
+          </Link>
 
           <div className={styles.postMeta}>
-            <span className={styles.username}>{username}</span>
+            <Link
+              to={`/profile/${username}`}
+              className={styles.username}
+            >
+              {username}
+            </Link>
 
             <span className={styles.postTime}>· {postTime} ·</span>
           </div>
+
           {showFollow && (
             <button
               className={styles.followButton}
@@ -72,43 +73,39 @@ export default function PostCard({
         </div>
       </header>
 
-      <div className={styles.imageWrapper}>
+      <button
+        type="button"
+        className={styles.imageWrapper}
+        onClick={onOpen}
+      >
         <img
           className={styles.postImage}
           src={image}
           alt={`Post by ${username}`}
         />
-      </div>
+      </button>
 
       <PostActions
         isLiked={isLiked}
         likes={likes}
-        commentsCount={commentsCount ?? comments.length}
+        commentsCount={commentsCount}
         onLike={onLike}
-        onComment={onComment}
+        onComment={onOpen}
       />
 
-      <div className={styles.postCaption}>
-        <strong className={styles.captionUsername}>{username}</strong>
-
-        <span className={styles.captionText}>{caption}</span>
-      </div>
-
-      {isCommentsOpen && (
-        <Comments
-          comments={comments}
-          onAddComment={onAddComment}
-        />
+      {caption && (
+        <p className={styles.postCaption}>
+          <strong className={styles.captionUsername}>{username}</strong>
+          <span className={styles.captionText}>{caption}</span>
+        </p>
       )}
 
       <button
         className={styles.viewComments}
         type="button"
-        onClick={onComment}
+        onClick={onOpen}
       >
-        {isCommentsOpen
-          ? 'Hide comments'
-          : `View all comments (${commentsCount ?? comments.length})`}
+        View all comments ({commentsCount})
       </button>
 
       <div className={styles.postDivider}></div>

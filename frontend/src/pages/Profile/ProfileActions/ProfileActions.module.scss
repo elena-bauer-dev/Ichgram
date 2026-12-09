@@ -22,13 +22,47 @@
   }
 }
 
+.followButton {
+  padding: 7px 32px;
+  border-radius: 8px;
+  background-color: $color-primary;
+  color: #fff;
+  font-size: $font-size-14;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: color.adjust($color-primary, $lightness: -10%);
+  }
+}
+
+.followingButton,
+.messageButton {
+  padding: 7px 32px;
+  border-radius: 8px;
+  background-color: $color-input;
+  color: $color-text;
+  font-size: $font-size-14;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: color.adjust($color-input, $lightness: -5%);
+  }
+}
+
 @media (max-width: 767px) {
   .profileActions {
     gap: 6px;
     flex-wrap: wrap;
   }
 
-  .editButton {
+  .editButton,
+  .followButton,
+  .followingButton,
+  .messageButton {
     padding: 6px 10px;
     font-size: $font-size-12;
   }

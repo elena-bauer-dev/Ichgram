@@ -10,6 +10,8 @@
 
 .postItem {
   position: relative;
+  display: block;
+  padding: 0;
   width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
@@ -45,19 +47,17 @@
     padding: 0 12px;
   }
 
-  .postItem {
-    width: 100%;
-    aspect-ratio: auto;
-  }
-
   .postImage {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
     transition: none;
   }
 
   .postImage:hover {
     transform: none;
   }
+}
+
+.empty {
+  margin: 48px auto 0;
+  text-align: center;
+  color: #8e8e8e;
 }

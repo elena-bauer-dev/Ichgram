@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './SearchPanel.module.scss';
 
@@ -7,7 +7,8 @@ import RecentSearches from './RecentSearches/RecentSearches';
 import SearchResults, {
   type SearchResult,
 } from './SearchResults/SearchResults';
-import { profiles } from '../../AnotherProfile/profileData';
+import { apiFetch } from '../../../config/apiFetch';
+import { getAvatar } from '../../../utils/getAvatar';
 
 type SearchPanelProps = {
   onClose: () => void;
@@ -18,22 +19,32 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
   const [searchValue, setSearchValue] = useState('');
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
 
-  const users: SearchResult[] = Object.values(profiles).map(
-    (profile, index) => ({
-      id: index + 1,
-      username: profile.username,
-      fullName: profile.username,
-      avatar: profile.avatar,
-    }),
-  );
+  const [results, setResults] = useState<SearchResult[]>([]);
 
-  const filteredUsers = users.filter((user) =>
-    user.username.toLowerCase().includes(searchValue.trim().toLowerCase()),
-  );
+  useEffect(() => {
+    const query = searchValue.trim();
+
+    if (!query) return;
+
+    const timer = setTimeout(() => {
+      apiFetch<{ results: SearchResult[] }>(
+        `/api/search/users?q=${encodeURIComponent(query)}`,
+      )
+        .then((data) =>
+          setResults(
+            data.results.map((user) => ({
+              ...user,
+              avatar: getAvatar(user.avatar),
+            })),
+          ),
+        )
+        .catch(() => setResults([]));
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [searchValue]);
 
   const handleSelectSearch = (username: string) => {
-    setSearchValue(username);
-
     setRecentSearches((prev) => [
       username,
       ...prev.filter((item) => item !== username),
@@ -76,7 +87,7 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
 
           {searchValue.trim() ? (
             <SearchResults
-              results={filteredUsers}
+              results={results}
               onSelect={handleSelectSearch}
             />
           ) : (

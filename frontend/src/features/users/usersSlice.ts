@@ -214,7 +214,7 @@ const usersSlice = createSlice({
       .addCase(updateUserProfile.fulfilled, (state, action) => {
         state.updating = false;
 
-        if (state.profile) {
+        if (state.profile?.user._id === action.payload._id) {
           state.profile.user = action.payload;
         }
       })

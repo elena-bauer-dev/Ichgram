@@ -1,3 +1,4 @@
+import { NavLink } from 'react-router-dom';
 import styles from './Sidebar.module.scss';
 import ICHGRAM from '../../assets/icons/decorative/ICHGRAM.png';
 import Home from '../../assets/icons/navigation/home.svg';
@@ -6,31 +7,51 @@ import Explore from '../../assets/icons/navigation/explore.svg';
 import Messages from '../../assets/icons/navigation/messages.svg';
 import Notifications from '../../assets/icons/navigation/notifications.svg';
 import Create from '../../assets/icons/navigation/create.svg';
-import ICH from '../../assets/icons/navigation/ich-logo.svg';
 import Logout from '../../assets/icons/navigation/logout.svg';
+import { useAppSelector } from '../../app/hooks';
+import { getAvatar } from '../../utils/getAvatar';
 
-const navigationItems = [
-  { label: 'Home', icon: Home, path: '/', active: true },
-  { label: 'Search', icon: Search, path: '/search' },
+const pageLinks = [
+  { label: 'Home', icon: Home, path: '/' },
   { label: 'Explore', icon: Explore, path: '/explore' },
   { label: 'Messages', icon: Messages, path: '/messages' },
-  { label: 'Notifications', icon: Notifications, path: '/notifications' },
-  { label: 'Create', icon: Create, path: '/create' },
 ];
 
 type SidebarProps = {
-  onSearchClick?: () => void;
-  onNotificationClick?: () => void;
-  onCreateClick?: () => void;
-  onLogoutClick?: () => void;
+  openPanel: 'search' | 'notifications' | 'create' | null;
+  onSearchClick: () => void;
+  onNotificationClick: () => void;
+  onCreateClick: () => void;
+  onLogoutClick: () => void;
 };
 
 export default function Sidebar({
+  openPanel,
   onSearchClick,
   onNotificationClick,
   onCreateClick,
   onLogoutClick,
 }: SidebarProps) {
+  const user = useAppSelector((state) => state.auth.user);
+
+  const pageClass = ({ isActive }: { isActive: boolean }) =>
+    `${styles.navLink} ${isActive && !openPanel ? styles.active : ''}`;
+
+  const panelClass = (panel: SidebarProps['openPanel']) =>
+    `${styles.navLink} ${openPanel === panel ? styles.active : ''}`;
+
+  const renderContent = (icon: string, label: string) => (
+    <>
+      <span className={styles.navIcon}>
+        <img
+          src={icon}
+          alt=""
+        />
+      </span>
+      <span className={styles.navLabel}>{label}</span>
+    </>
+  );
+
   return (
     <aside className={styles.sidebar}>
       <div className={styles.logo}>
@@ -42,59 +63,78 @@ export default function Sidebar({
 
       <nav className={styles.navigation}>
         <ul className={styles.navList}>
-          {navigationItems.map((item) => (
+          <li className={styles.navItem}>
+            <NavLink
+              to="/"
+              end
+              className={pageClass}
+            >
+              {renderContent(pageLinks[0].icon, pageLinks[0].label)}
+            </NavLink>
+          </li>
+
+          <li className={styles.navItem}>
+            <button
+              type="button"
+              className={panelClass('search')}
+              onClick={onSearchClick}
+            >
+              {renderContent(Search, 'Search')}
+            </button>
+          </li>
+
+          {pageLinks.slice(1).map((item) => (
             <li
               className={styles.navItem}
               key={item.label}
             >
-              <a
-                className={`${styles.navLink} ${
-                  item.active ? styles.active : ''
-                }`}
-                href={item.path}
-                onClick={(event) => {
-                  if (item.label === 'Notifications') {
-                    event.preventDefault();
-                    onNotificationClick?.();
-                  }
-
-                  if (item.label === 'Create') {
-                    event.preventDefault();
-                    onCreateClick?.();
-                  }
-                  if (item.label === 'Search') {
-                    event.preventDefault();
-                    onSearchClick?.();
-                  }
-                }}
+              <NavLink
+                to={item.path}
+                className={pageClass}
               >
-                <span className={styles.navIcon}>
-                  <img
-                    src={item.icon}
-                    alt=""
-                  />
-                </span>
-
-                <span className={styles.navLabel}>{item.label}</span>
-              </a>
+                {renderContent(item.icon, item.label)}
+              </NavLink>
             </li>
           ))}
+
+          <li className={styles.navItem}>
+            <button
+              type="button"
+              className={panelClass('notifications')}
+              onClick={onNotificationClick}
+            >
+              {renderContent(Notifications, 'Notifications')}
+            </button>
+          </li>
+
+          <li className={styles.navItem}>
+            <button
+              type="button"
+              className={panelClass('create')}
+              onClick={onCreateClick}
+            >
+              {renderContent(Create, 'Create')}
+            </button>
+          </li>
         </ul>
       </nav>
 
       <div className={styles.profileSection}>
-        <a
-          href="/profile"
-          className={styles.profileLink}
+        <NavLink
+          to={user ? `/profile/${user.username}` : '/login'}
+          className={({ isActive }) =>
+            `${styles.profileLink} ${isActive && !openPanel ? styles.active : ''}`
+          }
         >
           <img
             className={styles.profileAvatar}
-            src={ICH}
+            src={getAvatar(user?.avatar)}
             alt="Profile"
           />
           <span className={styles.profileLabel}>Profile</span>
-        </a>
+        </NavLink>
       </div>
+
       <div className={styles.logoutSection}>
         <button
           type="button"

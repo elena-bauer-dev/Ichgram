@@ -3,21 +3,70 @@ import type { ChangeEvent } from 'react';
 import styles from './CreatePostModal.module.scss';
 import upload from '../../assets/icons/navigation/uploadIcon.svg';
 import EmojiPicker, { type EmojiClickData } from 'emoji-picker-react';
+import { SmileIcon } from '../UIcomponents/Icons/Icons';
+import { useAppDispatch, useAppSelector } from '../../app/hooks';
+import { postAdded } from '../../features/posts/postsSlice';
+import {
+  fetchUserPosts,
+  fetchUserProfile,
+} from '../../features/users/usersSlice';
+import { apiFetch } from '../../config/apiFetch';
+import { getAvatar } from '../../utils/getAvatar';
+import type { ApiPost } from '../../types/post';
 
 type CreatePostModalProps = {
   onClose: () => void;
 };
 
 export default function CreatePostModal({ onClose }: CreatePostModalProps) {
+  const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.auth.user);
+  const openProfileId = useAppSelector((state) => state.users.profile?.user._id);
+
+  const [file, setFile] = useState<File | null>(null);
   const [image, setImage] = useState<string | null>(null);
   const [caption, setCaption] = useState('');
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [isSharing, setIsSharing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+    const selected = event.target.files?.[0];
 
-    if (file) {
-      setImage(URL.createObjectURL(file));
+    if (selected) {
+      setFile(selected);
+      setImage(URL.createObjectURL(selected));
+    }
+  };
+
+  const handleShare = async () => {
+    if (!file || !user) return;
+
+    const formData = new FormData();
+    formData.append('image', file);
+    formData.append('caption', caption.trim());
+
+    setIsSharing(true);
+    setError(null);
+
+    try {
+      const data = await apiFetch<{ post: ApiPost }>('/api/posts', {
+        method: 'POST',
+        body: formData,
+      });
+
+      dispatch(postAdded(data.post));
+
+      if (openProfileId === user._id) {
+        dispatch(fetchUserProfile(user.username));
+        dispatch(fetchUserPosts(user.username));
+      }
+
+      onClose();
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setIsSharing(false);
     }
   };
 
@@ -47,9 +96,10 @@ export default function CreatePostModal({ onClose }: CreatePostModalProps) {
           <button
             type="button"
             className={styles.headerShare}
-            disabled={!image}
+            disabled={!file || isSharing}
+            onClick={handleShare}
           >
-            Share
+            {isSharing ? 'Sharing...' : 'Share'}
           </button>
         </header>
 
@@ -81,13 +131,17 @@ export default function CreatePostModal({ onClose }: CreatePostModalProps) {
 
           <div className={styles.postDetails}>
             <div className={styles.userInfo}>
-              <div className={styles.avatar}>ICH</div>
-              <span>skai_laba</span>
+              <img
+                className={styles.avatar}
+                src={getAvatar(user?.avatar)}
+                alt=""
+              />
+              <span>{user?.username}</span>
             </div>
 
             <textarea
               className={styles.captionInput}
-              // placeholder="Write a caption..."
+              placeholder="Write a caption..."
               value={caption}
               onChange={(event) => setCaption(event.target.value)}
               maxLength={2200}
@@ -101,7 +155,7 @@ export default function CreatePostModal({ onClose }: CreatePostModalProps) {
                   onClick={() => setShowEmojiPicker((prev) => !prev)}
                   aria-label="Open emoji picker"
                 >
-                  ☺
+                  <SmileIcon size={22} />
                 </button>
 
                 {showEmojiPicker && (
@@ -119,6 +173,8 @@ export default function CreatePostModal({ onClose }: CreatePostModalProps) {
 
               <span>{caption.length}/2,200</span>
             </div>
+
+            {error && <p className={styles.error}>{error}</p>}
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import clsx from 'clsx';
 
 import styles from './ChatWindow.module.scss';
 import type { Message } from '../../../types/message';
+import { SendIcon, SmileIcon } from '../../../components/UIcomponents/Icons/Icons';
 
 type ChatWindowProps = {
   username: string;
@@ -146,7 +147,7 @@ export default function ChatWindow({
             aria-label="Open emoji picker"
             onClick={() => setIsEmojiPickerOpen((prev) => !prev)}
           >
-            😊
+            <SmileIcon size={24} />
           </button>
 
           <input
@@ -162,6 +163,16 @@ export default function ChatWindow({
               }
             }}
           />
+
+          <button
+            type="button"
+            className={styles.sendButton}
+            onClick={handleSendMessage}
+            disabled={!messageText.trim()}
+            aria-label="Send message"
+          >
+            <SendIcon size={22} />
+          </button>
         </div>
       </div>
     </section>

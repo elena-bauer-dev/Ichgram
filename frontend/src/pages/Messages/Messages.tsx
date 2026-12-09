@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import styles from './Messages.module.scss';
 import ChatList from './ChatList/ChatList';
 import ChatWindow from './ChatWindow/ChatWindow';
 
-import ITCareerHubAvatar from '../../assets/images/avatars/avatar.svg';
+import { getAvatar } from '../../utils/getAvatar';
 
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 
@@ -27,7 +28,10 @@ export default function Messages() {
     (state) => state.messages.messagesByConversation,
   );
 
-  const [activeChatId, setActiveChatId] = useState<string | null>(null);
+  const [searchParams] = useSearchParams();
+  const [activeChatId, setActiveChatId] = useState<string | null>(
+    searchParams.get('chat'),
+  );
   const [isMobileChatOpen, setIsMobileChatOpen] = useState(false);
 
   // Automatically select the first conversation
@@ -98,6 +102,7 @@ export default function Messages() {
       }`}
     >
       <ChatList
+        title={currentUser.username}
         chats={conversations}
         currentUserId={currentUser._id}
         activeChatId={selectedConversationId}
@@ -108,9 +113,9 @@ export default function Messages() {
       {activeChat && participant && (
         <ChatWindow
           username={participant.username}
-          avatar={participant.avatar || ''}
+          avatar={getAvatar(participant.avatar)}
           currentUserId={currentUser._id}
-          ownAvatar={currentUser.avatar || ITCareerHubAvatar}
+          ownAvatar={getAvatar(currentUser.avatar)}
           messages={messages}
           onSendMessage={handleSendMessage}
           onDeleteMessage={handleDeleteMessage}

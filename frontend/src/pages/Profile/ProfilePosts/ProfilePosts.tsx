@@ -1,5 +1,4 @@
 import styles from './ProfilePosts.module.scss';
-import type { Post } from '../types';
 
 // type Post = {
 //   id: number;
@@ -7,29 +6,39 @@ import type { Post } from '../types';
 //   caption: string;
 // };
 
+export type ProfilePost = {
+  _id: string;
+  image: string;
+};
+
 type ProfilePostsProps = {
-  posts: Post[];
-  onPostClick: (post: Post) => void;
+  posts: ProfilePost[];
+  onPostClick: (postId: string) => void;
 };
 
 export default function ProfilePosts({
   posts,
   onPostClick,
 }: ProfilePostsProps) {
+  if (posts.length === 0) {
+    return <p className={styles.empty}>No posts yet</p>;
+  }
+
   return (
     <section className={styles.profilePosts}>
       {posts.map((post) => (
-        <div
+        <button
+          type="button"
           className={styles.postItem}
-          key={post.id}
-          onClick={() => onPostClick(post)}
+          key={post._id}
+          onClick={() => onPostClick(post._id)}
         >
           <img
             className={styles.postImage}
             src={post.image}
-            alt={`Profile publication ${post.id}`}
+            alt="Profile publication"
           />
-        </div>
+        </button>
       ))}
     </section>
   );

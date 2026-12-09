@@ -2,26 +2,51 @@ import { useState, type FormEvent } from 'react';
 import styles from './EditProfileForm.module.scss';
 import Button from '../../../components/UIcomponents/Button/Button';
 
-export default function EditProfileForm() {
-  const [username, setUsername] = useState('ichschool');
-  const [website, setWebsite] = useState('https://bit.ly/3rpIlbh');
-  const [about, setAbout] = useState(
-    '• Гарантия помощи с трудоустройством в ведущие IT-компании\n• Выпускники зарабатывают от 45k евро\nБЕСПЛАТНАЯ',
-  );
+export type ProfileFormValues = {
+  username: string;
+  website: string;
+  about: string;
+};
+
+type EditProfileFormProps = {
+  initialValues: ProfileFormValues;
+  isSaving: boolean;
+  error: string | null;
+  onSave: (values: ProfileFormValues) => Promise<boolean>;
+  hasAvatarChange: boolean;
+};
+
+export default function EditProfileForm({
+  initialValues,
+  isSaving,
+  error,
+  onSave,
+  hasAvatarChange,
+}: EditProfileFormProps) {
+  const [username, setUsername] = useState(initialValues.username);
+  const [website, setWebsite] = useState(initialValues.website);
+  const [about, setAbout] = useState(initialValues.about);
 
   const [isSaved, setIsSaved] = useState(false);
 
   const maxLength = 150;
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const isChanged =
+    hasAvatarChange ||
+    username !== initialValues.username ||
+    website !== initialValues.website ||
+    about !== initialValues.about;
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    console.log({
-      username,
-      website,
+    const ok = await onSave({
+      username: username.trim(),
+      website: website.trim(),
       about,
     });
-    setIsSaved(true);
+
+    setIsSaved(ok);
   };
 
   const handleFieldChange = (
@@ -67,7 +92,8 @@ export default function EditProfileForm() {
         <input
           className={styles.websiteInput}
           id="website"
-          type="url"
+          type="text"
+          placeholder="https://example.com"
           value={website}
           onChange={(event) =>
             handleFieldChange(setWebsite, event.target.value)
@@ -96,11 +122,14 @@ export default function EditProfileForm() {
         </span>
       </div>
 
+      {error && <p className={styles.error}>{error}</p>}
+
       <Button
         type="submit"
         className={styles.saveButton}
+        disabled={isSaving || !isChanged || !username.trim()}
       >
-        {isSaved ? 'Saved' : 'Save'}
+        {isSaving ? 'Saving...' : isSaved && !isChanged ? 'Saved' : 'Save'}
       </Button>
     </form>
   );

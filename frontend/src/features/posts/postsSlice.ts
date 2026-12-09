@@ -1,5 +1,5 @@
 import { API_URL } from '../../config/api';
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { RootState } from '../../app/store';
 import type { ApiPost } from '../../types/post';
 
@@ -55,7 +55,18 @@ export const fetchFeed = createAsyncThunk<
 const postsSlice = createSlice({
   name: 'posts',
   initialState,
-  reducers: {},
+  reducers: {
+    postAdded: (state, action: PayloadAction<ApiPost>) => {
+      state.posts.unshift(action.payload);
+    },
+    postUpdated: (state, action: PayloadAction<ApiPost>) => {
+      const index = state.posts.findIndex((p) => p._id === action.payload._id);
+      if (index !== -1) state.posts[index] = action.payload;
+    },
+    postRemoved: (state, action: PayloadAction<string>) => {
+      state.posts = state.posts.filter((p) => p._id !== action.payload);
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchFeed.pending, (state) => {
@@ -76,5 +87,7 @@ const postsSlice = createSlice({
 
 export const selectPosts = (state: RootState) => state.posts.posts;
 export const selectPostsLoading = (state: RootState) => state.posts.loading;
+
+export const { postAdded, postUpdated, postRemoved } = postsSlice.actions;
 
 export default postsSlice.reducer;

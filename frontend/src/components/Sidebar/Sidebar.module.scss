@@ -48,6 +48,8 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  padding: 0;
+  text-align: left;
 
   width: 100%;
   min-height: 24px;
@@ -85,7 +87,8 @@
   }
 }
 
-.navLink:hover .navIcon img {
+.navLink:hover .navIcon img,
+.active .navIcon img {
   filter: drop-shadow(0.5px 0 0 currentColor)
     drop-shadow(-0.5px 0 0 currentColor) drop-shadow(0 0.5px 0 currentColor)
     drop-shadow(0 -0.5px 0 currentColor);
@@ -96,7 +99,8 @@
 }
 
 .active {
-  font-weight: 400;
+  color: #000;
+  font-weight: 700;
 }
 
 .profileSection {
@@ -124,6 +128,11 @@
   &:hover .profileLabel {
     font-weight: 700;
   }
+}
+
+.profileLink.active .profileAvatar {
+  outline: 2px solid #000;
+  outline-offset: 1px;
 }
 
 .profileAvatar {

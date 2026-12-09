@@ -38,6 +38,7 @@
 .username {
   font-weight: 600;
   color: $color-text;
+  text-decoration: none;
 }
 
 .postTime {
@@ -53,18 +54,21 @@
 }
 
 .imageWrapper {
+  display: block;
   width: 100%;
   min-width: 0;
-  overflow: hidden;
-  border-radius: 3px;
+  aspect-ratio: 4 / 5;
   margin-top: 12px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
 .postImage {
   display: block;
   width: 100%;
-  max-width: 100%;
-  aspect-ratio: 3 / 4;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -100,14 +104,14 @@
 }
 
 .postCaption {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
   margin-top: 16px;
   font-size: $font-size-12;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .captionUsername {
+  margin-right: 6px;
   font-weight: 600;
 }
 
@@ -137,7 +141,8 @@
   cursor: pointer;
 }
 .postDivider {
-  margin-top: 37px;
+  margin-top: auto;
+  padding-top: 37px;
   margin-bottom: 25px;
   border-bottom: 1px solid $color-border;
 }
@@ -174,16 +179,7 @@
     flex-shrink: 0;
   }
 
-  .imageWrapper {
-    width: 100%;
-    margin-top: 12px;
-  }
 
-  .postImage {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-  }
 
   .postActions {
     gap: 16px;
@@ -195,22 +191,13 @@
     height: 24px;
   }
 
-  .postCaption {
-    flex-wrap: wrap;
-    gap: 4px 6px;
-    line-height: 1.4;
-  }
-
-  .captionText {
-    overflow-wrap: anywhere;
-  }
 
   .viewComments {
     margin-top: 8px;
   }
 
   .postDivider {
-    margin-top: 24px;
+    padding-top: 24px;
     margin-bottom: 16px;
   }
 }

@@ -1,7 +1,7 @@
 import styles from './SearchResults.module.scss';
 
 export type SearchResult = {
-  id: number;
+  _id: string;
   username: string;
   fullName: string;
   avatar: string;
@@ -17,7 +17,7 @@ export default function SearchResults({
   onSelect,
 }: SearchResultsProps) {
   if (results.length === 0) {
-    return null;
+    return <p className={styles.empty}>No results found.</p>;
   }
 
   return (
@@ -26,7 +26,7 @@ export default function SearchResults({
 
       <ul className={styles.resultsList}>
         {results.map((user) => (
-          <li key={user.id}>
+          <li key={user._id}>
             <button
               type="button"
               className={styles.resultItem}

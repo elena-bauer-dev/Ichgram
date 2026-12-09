@@ -1,40 +1,59 @@
+import { useEffect, useState } from 'react';
 import styles from './ExploreGrid.module.scss';
 import ExploreTile from '../ExploreTile/ExploreTile';
+import PostModal from '../../PostModal/PostModal';
+import { apiFetch } from '../../../config/apiFetch';
 
-import Car from '../../../assets/images/photos/car.jpg';
-import Beach from '../../../assets/images/photos/beach.jpg';
-import City from '../../../assets/images/photos/city.jpg';
-import Hiker from '../../../assets/images/photos/hiker.jpg';
-import Dragon from '../../../assets/images/photos/dragon.jpg';
-import Road from '../../../assets/images/photos/road.jpg';
-import Workshop from '../../../assets/images/photos/workshop.jpg';
-import Photographer from '../../../assets/images/photos/photographer.jpg';
-import Umbrella from '../../../assets/images/photos/umbrella.jpg';
-import Mountains from '../../../assets/images/photos/mountains.jpg';
+type ExplorePost = {
+  _id: string;
+  media: { url: string; type: 'image' | 'video' }[];
+};
 
-const images = [
-  { id: 1, src: Car, size: 'normal' },
-  { id: 2, src: Beach, size: 'normal' },
-  { id: 3, src: City, size: 'tall' },
-  { id: 4, src: Hiker, size: 'normal' },
-  { id: 5, src: Dragon, size: 'normal' },
-  { id: 6, src: Road, size: 'tall' },
-  { id: 7, src: Workshop, size: 'normal' },
-  { id: 8, src: Photographer, size: 'normal' },
-  { id: 9, src: Umbrella, size: 'normal' },
-  { id: 10, src: Mountains, size: 'normal' },
-] as const;
+const getTileSize = (index: number) =>
+  index % 10 === 2 || index % 10 === 5 ? 'tall' : 'normal';
 
 export default function ExploreGrid() {
+  const [posts, setPosts] = useState<ExplorePost[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [openPostId, setOpenPostId] = useState<string | null>(null);
+
+  useEffect(() => {
+    apiFetch<{ posts: ExplorePost[] }>('/api/posts/explore')
+      .then((data) => setPosts(data.posts))
+      .catch((err: Error) => setError(err.message))
+      .finally(() => setIsLoading(false));
+  }, []);
+
+  if (isLoading) return <p className={styles.state}>Loading...</p>;
+  if (error) return <p className={styles.state}>{error}</p>;
+  if (posts.length === 0) {
+    return <p className={styles.state}>No posts yet</p>;
+  }
+
   return (
-    <section className={styles.exploreGrid}>
-      {images.map((image) => (
-        <ExploreTile
-          key={image.id}
-          image={image.src}
-          size={image.size}
+    <>
+      <section className={styles.exploreGrid}>
+        {posts.map((post, index) => (
+          <ExploreTile
+            key={post._id}
+            image={post.media[0]?.url ?? ''}
+            size={getTileSize(index)}
+            onClick={() => setOpenPostId(post._id)}
+          />
+        ))}
+      </section>
+
+      {openPostId && (
+        <PostModal
+          key={openPostId}
+          postId={openPostId}
+          onClose={() => setOpenPostId(null)}
+          onDelete={(postId) =>
+            setPosts((prev) => prev.filter((post) => post._id !== postId))
+          }
         />
-      ))}
-    </section>
+      )}
+    </>
   );
 }

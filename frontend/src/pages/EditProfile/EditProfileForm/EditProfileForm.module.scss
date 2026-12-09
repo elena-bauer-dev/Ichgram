@@ -62,6 +62,11 @@
   color: $color-text-secondary;
 }
 
+.error {
+  color: #ed4956;
+  font-size: 14px;
+}
+
 .saveButton {
   width: 268px;
   height: 32px;
@@ -126,4 +131,9 @@
     height: 40px;
     margin-top: 8px;
   }
+}
+
+.saveButton:disabled {
+  opacity: 0.6;
+  cursor: default;
 }

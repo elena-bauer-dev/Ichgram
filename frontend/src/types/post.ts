@@ -47,3 +47,10 @@ export type ApiPost = {
   commentsCount: number;
   isLiked: boolean;
 };
+
+export type ApiComment = {
+  _id: string;
+  author: PostAuthor;
+  text: string;
+  createdAt: string;
+};

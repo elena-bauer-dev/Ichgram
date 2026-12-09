@@ -4,40 +4,70 @@ import ProfileAvatar from '../ProfileAvatar/ProfileAvatar';
 import ProfileInfo from '../ProfileInfo/ProfileInfo';
 import ProfileStatus from '../ProfileStatus/ProfileStatus';
 import ProfileActions from '../ProfileActions/ProfileActions';
+import { getAvatar } from '../../../utils/getAvatar';
 
-import avatarImage from '../../../assets/images/avatars/avatar.svg';
+type ProfileHeaderProps = {
+  username: string;
+  fullName: string;
+  avatar?: string;
+  bio?: string;
+  website?: string;
+  postsCount: number;
+  followersCount: number;
+  followingCount: number;
+  isMe: boolean;
+  isFollowing: boolean;
+  onToggleFollow: () => void;
+  onMessage: () => void;
+};
 
-export default function ProfileHeader() {
+export default function ProfileHeader({
+  username,
+  fullName,
+  avatar,
+  bio,
+  website,
+  postsCount,
+  followersCount,
+  followingCount,
+  isMe,
+  isFollowing,
+  onToggleFollow,
+  onMessage,
+}: ProfileHeaderProps) {
   return (
     <section className={styles.profileHeader}>
       <div className={styles.avatarSection}>
         <ProfileAvatar
-          image={avatarImage}
-          alt="IT Career Hub profile avatar"
+          image={getAvatar(avatar)}
+          alt={`${username} avatar`}
         />
       </div>
 
       <div className={styles.profileDetails}>
         <div className={styles.profileTop}>
-          <h2 className={styles.username}>itcareerhub</h2>
-          <ProfileActions />
+          <h2 className={styles.username}>{username}</h2>
+          <ProfileActions
+            isMe={isMe}
+            isFollowing={isFollowing}
+            onToggleFollow={onToggleFollow}
+            onMessage={onMessage}
+          />
         </div>
+
         <div className={styles.profileStatus}>
           <ProfileStatus
-            posts={129}
-            followers={9993}
-            following={59}
+            posts={postsCount}
+            followers={followersCount}
+            following={followingCount}
           />
         </div>
 
         <div className={styles.profileInfo}>
           <ProfileInfo
-            bio={[
-              '• Guaranteed career support and job placement at leading IT companies',
-              '• Graduates earn from €45K per year',
-              '• Free consultation',
-            ]}
-            website="https://itcareerhub.de/ru/o-nas"
+            fullName={fullName}
+            bio={bio ? bio.split(/\r?\n/) : []}
+            website={website || ''}
           />
         </div>
       </div>

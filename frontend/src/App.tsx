@@ -11,7 +11,6 @@ import Messages from './pages/Messages/Messages';
 import Profile from './pages/Profile/Profile';
 import EditProfile from './pages/EditProfile/EditProfile';
 import NotFound from './pages/NotFound/NotFound';
-import AnotherProfile from './pages/AnotherProfile/AnotherProfile';
 
 export default function App() {
   return (
@@ -49,8 +48,8 @@ export default function App() {
               element={<Profile />}
             />
             <Route
-              path="/profile/nikita"
-              element={<AnotherProfile />}
+              path="/profile/:username"
+              element={<Profile />}
             />
             <Route
               path="/accounts/edit"

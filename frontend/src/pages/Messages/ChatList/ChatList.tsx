@@ -1,8 +1,10 @@
 import clsx from 'clsx';
 import styles from './ChatList.module.scss';
 import type { Conversation } from '../../../types/message';
+import { getAvatar } from '../../../utils/getAvatar';
 
 type ChatListProps = {
+  title: string;
   chats: Conversation[];
   currentUserId: string;
   activeChatId: string | null;
@@ -11,6 +13,7 @@ type ChatListProps = {
 };
 
 export default function ChatList({
+  title,
   chats,
   currentUserId,
   activeChatId,
@@ -23,7 +26,7 @@ export default function ChatList({
 
   return (
     <aside className={clsx(styles.chatList, className)}>
-      <h2 className={styles.title}>itcareerhub</h2>
+      <h2 className={styles.title}>{title}</h2>
 
       <ul className={styles.list}>
         {chats.map((chat) => {
@@ -53,7 +56,7 @@ export default function ChatList({
               >
                 <img
                   className={styles.avatar}
-                  src={participant.avatar || ''}
+                  src={getAvatar(participant.avatar)}
                   alt={`${participant.username} avatar`}
                 />
 

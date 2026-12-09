@@ -8,9 +8,15 @@ import { useAppDispatch, useAppSelector } from '../../app/hooks';
 
 import {
   fetchFeed,
+  postRemoved,
+  postUpdated,
   selectPosts,
   selectPostsLoading,
 } from '../../features/posts/postsSlice';
+import PostModal from '../../components/PostModal/PostModal';
+import { apiFetch } from '../../config/apiFetch';
+import { formatPostTime } from '../../utils/formatTime';
+import type { ApiPost } from '../../types/post';
 
 import {
   fetchFollowing,
@@ -28,9 +34,7 @@ export default function Home() {
   const followingIds = useAppSelector(selectFollowingIds);
   const { user, token } = useAppSelector(selectAuth);
 
-  const [activeCommentsPostId, setActiveCommentsPostId] = useState<
-    string | null
-  >(null);
+  const [openPostId, setOpenPostId] = useState<string | null>(null);
 
   useEffect(() => {
     if (token && user?._id) {
@@ -47,18 +51,21 @@ export default function Home() {
     }
   };
 
-  const formatPostTime = (date: string) => {
-    const diff = Date.now() - new Date(date).getTime();
-
-    const minutes = Math.floor(diff / 60000);
-    const hours = Math.floor(minutes / 60);
-    const days = Math.floor(hours / 24);
-
-    if (days > 0) return `${days}d`;
-    if (hours > 0) return `${hours}h`;
-    if (minutes > 0) return `${minutes}m`;
-
-    return 'just now';
+  const handleLike = async (post: ApiPost) => {
+    try {
+      await apiFetch(`/api/likes/${post._id}`, {
+        method: post.isLiked ? 'DELETE' : 'POST',
+      });
+      dispatch(
+        postUpdated({
+          ...post,
+          isLiked: !post.isLiked,
+          likesCount: post.likesCount + (post.isLiked ? -1 : 1),
+        }),
+      );
+    } catch (error) {
+      console.error('Like request failed:', error);
+    }
   };
 
   return (
@@ -85,23 +92,26 @@ export default function Home() {
               likes={post.likesCount}
               isLiked={post.isLiked}
               caption={post.caption ?? ''}
-              comments={[]}
               commentsCount={post.commentsCount}
-              isCommentsOpen={activeCommentsPostId === post._id}
               isFollowing={followingIds.includes(post.author._id)}
               showFollow={!isOwnPost}
               onFollow={() => handleFollow(post.author._id)}
-              onLike={() => {}}
-              onComment={() =>
-                setActiveCommentsPostId((prev) =>
-                  prev === post._id ? null : post._id,
-                )
-              }
-              onAddComment={() => {}}
+              onLike={() => handleLike(post)}
+              onOpen={() => setOpenPostId(post._id)}
             />
           );
         })}
       </div>
+
+      {openPostId && (
+        <PostModal
+          key={openPostId}
+          postId={openPostId}
+          onClose={() => setOpenPostId(null)}
+          onChange={(post) => dispatch(postUpdated(post))}
+          onDelete={(postId) => dispatch(postRemoved(postId))}
+        />
+      )}
 
       <div className={styles.allUpdates}>
         <CheckIcon className={styles.checkIcon} />
